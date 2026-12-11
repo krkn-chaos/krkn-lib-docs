@@ -1,0 +1,7 @@
+krkn\_lib.gpu.inventory module
+==============================
+
+.. automodule:: krkn_lib.gpu.inventory
+   :members:
+   :undoc-members:
+   :show-inheritance:

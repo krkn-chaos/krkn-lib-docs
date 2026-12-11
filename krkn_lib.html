@@ -14,7 +14,7 @@
   
         <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=4c58cffe"></script>
+        <script src="_static/documentation_options.js?v=65841b19"></script>
         <script src="_static/doctools.js?v=9a2dae69"></script>
         <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -36,7 +36,7 @@
               <img src="_static/redhat-chaos.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                v7.0.5
+                v7.1.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -51,6 +51,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#subpackages">Subpackages</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="krkn_lib.aws_tests.html">krkn_lib.aws_tests package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="krkn_lib.elastic.html">krkn_lib.elastic package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html">krkn_lib.gpu package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="krkn_lib.k8s.html">krkn_lib.k8s package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="krkn_lib.models.html">krkn_lib.models package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="krkn_lib.ocp.html">krkn_lib.ocp package</a></li>
@@ -64,6 +65,7 @@
 <li class="toctree-l2"><a class="reference internal" href="#module-krkn_lib">Module contents</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="gpu-discovery.html">NVIDIA GPU discovery</a></li>
 </ul>
 
         </div>
@@ -119,6 +121,233 @@
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="krkn_lib.elastic.html#module-krkn_lib.elastic">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="krkn_lib.gpu.html">krkn_lib.gpu package</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.html#submodules">Submodules</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.inspector.html">krkn_lib.gpu.inspector module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.inspector.html#krkn_lib.gpu.inspector.NvidiaGpuInspector"><code class="docutils literal notranslate"><span class="pre">NvidiaGpuInspector</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.inventory.html">krkn_lib.gpu.inventory module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.inventory.html#krkn_lib.gpu.inventory.is_candidate"><code class="docutils literal notranslate"><span class="pre">is_candidate()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.inventory.html#krkn_lib.gpu.inventory.merge_devices"><code class="docutils literal notranslate"><span class="pre">merge_devices()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.inventory.html#krkn_lib.gpu.inventory.node_from_kubernetes"><code class="docutils literal notranslate"><span class="pre">node_from_kubernetes()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.inventory.html#krkn_lib.gpu.inventory.stack_components"><code class="docutils literal notranslate"><span class="pre">stack_components()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.local.html">krkn_lib.gpu.local module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.local.html#krkn_lib.gpu.local.snapshot_local_gpus"><code class="docutils literal notranslate"><span class="pre">snapshot_local_gpus()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.metadata.html">krkn_lib.gpu.metadata module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.GpuPodCandidate"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.list_gpu_nodes"><code class="docutils literal notranslate"><span class="pre">list_gpu_nodes()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.list_gpu_pod_candidates"><code class="docutils literal notranslate"><span class="pre">list_gpu_pod_candidates()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.normalize_count"><code class="docutils literal notranslate"><span class="pre">normalize_count()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html">krkn_lib.gpu.models module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Availability"><code class="docutils literal notranslate"><span class="pre">Availability</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Capability"><code class="docutils literal notranslate"><span class="pre">Capability</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Conflict"><code class="docutils literal notranslate"><span class="pre">Conflict</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Evidence"><code class="docutils literal notranslate"><span class="pre">Evidence</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuInventory"><code class="docutils literal notranslate"><span class="pre">GpuInventory</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode"><code class="docutils literal notranslate"><span class="pre">GpuNode</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuSnapshot"><code class="docutils literal notranslate"><span class="pre">GpuSnapshot</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack"><code class="docutils literal notranslate"><span class="pre">GpuStack</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.JsonRecord"><code class="docutils literal notranslate"><span class="pre">JsonRecord</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Measurement"><code class="docutils literal notranslate"><span class="pre">Measurement</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.MigPartition"><code class="docutils literal notranslate"><span class="pre">MigPartition</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.PhysicalGpu"><code class="docutils literal notranslate"><span class="pre">PhysicalGpu</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.ResourceCount"><code class="docutils literal notranslate"><span class="pre">ResourceCount</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.SharingConfig"><code class="docutils literal notranslate"><span class="pre">SharingConfig</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.StackComponent"><code class="docutils literal notranslate"><span class="pre">StackComponent</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.TopologyLink"><code class="docutils literal notranslate"><span class="pre">TopologyLink</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.utc_now"><code class="docutils literal notranslate"><span class="pre">utc_now()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.nvml.html">krkn_lib.gpu.nvml module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.nvml.html#krkn_lib.gpu.nvml.LocalNvmlSource"><code class="docutils literal notranslate"><span class="pre">LocalNvmlSource</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.parsers.html">krkn_lib.gpu.parsers module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.NvidiaQuery"><code class="docutils literal notranslate"><span class="pre">NvidiaQuery</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.field_definition"><code class="docutils literal notranslate"><span class="pre">field_definition()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.parse_device_list"><code class="docutils literal notranslate"><span class="pre">parse_device_list()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.parse_gpu_xml"><code class="docutils literal notranslate"><span class="pre">parse_gpu_xml()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.parse_topology"><code class="docutils literal notranslate"><span class="pre">parse_topology()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.supported_fields"><code class="docutils literal notranslate"><span class="pre">supported_fields()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html">krkn_lib.gpu.reader module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.AccessPod"><code class="docutils literal notranslate"><span class="pre">AccessPod</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.GpuAccessError"><code class="docutils literal notranslate"><span class="pre">GpuAccessError</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.GpuQueryReader"><code class="docutils literal notranslate"><span class="pre">GpuQueryReader</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.KubernetesPodReader"><code class="docutils literal notranslate"><span class="pre">KubernetesPodReader</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.QueryResult"><code class="docutils literal notranslate"><span class="pre">QueryResult</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.resources.html">krkn_lib.gpu.resources module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.resources.html#krkn_lib.gpu.resources.is_gpu_resource"><code class="docutils literal notranslate"><span class="pre">is_gpu_resource()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html">krkn_lib.gpu.telemetry module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuObservation"><code class="docutils literal notranslate"><span class="pre">GpuObservation</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuRestoration"><code class="docutils literal notranslate"><span class="pre">GpuRestoration</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuScenarioTelemetry"><code class="docutils literal notranslate"><span class="pre">GpuScenarioTelemetry</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuWorkerTelemetry"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.html#module-krkn_lib.gpu">Module contents</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.AccessPod"><code class="docutils literal notranslate"><span class="pre">AccessPod</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.AccessPod.__init__"><code class="docutils literal notranslate"><span class="pre">AccessPod.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.AccessPod.container_name"><code class="docutils literal notranslate"><span class="pre">AccessPod.container_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.AccessPod.namespace"><code class="docutils literal notranslate"><span class="pre">AccessPod.namespace</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.AccessPod.pod_name"><code class="docutils literal notranslate"><span class="pre">AccessPod.pod_name</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Availability"><code class="docutils literal notranslate"><span class="pre">Availability</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Availability.AVAILABLE"><code class="docutils literal notranslate"><span class="pre">Availability.AVAILABLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Availability.UNAVAILABLE"><code class="docutils literal notranslate"><span class="pre">Availability.UNAVAILABLE</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Availability.UNKNOWN"><code class="docutils literal notranslate"><span class="pre">Availability.UNKNOWN</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Availability.UNSUPPORTED"><code class="docutils literal notranslate"><span class="pre">Availability.UNSUPPORTED</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuInventory"><code class="docutils literal notranslate"><span class="pre">GpuInventory</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuInventory.__init__"><code class="docutils literal notranslate"><span class="pre">GpuInventory.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuInventory.context"><code class="docutils literal notranslate"><span class="pre">GpuInventory.context</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuInventory.errors"><code class="docutils literal notranslate"><span class="pre">GpuInventory.errors</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuInventory.nodes"><code class="docutils literal notranslate"><span class="pre">GpuInventory.nodes</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuInventory.observed_at"><code class="docutils literal notranslate"><span class="pre">GpuInventory.observed_at</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode"><code class="docutils literal notranslate"><span class="pre">GpuNode</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.__init__"><code class="docutils literal notranslate"><span class="pre">GpuNode.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.capabilities"><code class="docutils literal notranslate"><span class="pre">GpuNode.capabilities</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.conflicts"><code class="docutils literal notranslate"><span class="pre">GpuNode.conflicts</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.labels"><code class="docutils literal notranslate"><span class="pre">GpuNode.labels</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.mig_partitions"><code class="docutils literal notranslate"><span class="pre">GpuNode.mig_partitions</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.name"><code class="docutils literal notranslate"><span class="pre">GpuNode.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.physical_gpus"><code class="docutils literal notranslate"><span class="pre">GpuNode.physical_gpus</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.reason"><code class="docutils literal notranslate"><span class="pre">GpuNode.reason</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.resources"><code class="docutils literal notranslate"><span class="pre">GpuNode.resources</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.sharing"><code class="docutils literal notranslate"><span class="pre">GpuNode.sharing</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.stack"><code class="docutils literal notranslate"><span class="pre">GpuNode.stack</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.status"><code class="docutils literal notranslate"><span class="pre">GpuNode.status</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.topology"><code class="docutils literal notranslate"><span class="pre">GpuNode.topology</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.topology_reason"><code class="docutils literal notranslate"><span class="pre">GpuNode.topology_reason</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.topology_status"><code class="docutils literal notranslate"><span class="pre">GpuNode.topology_status</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuNode.uid"><code class="docutils literal notranslate"><span class="pre">GpuNode.uid</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuObservation"><code class="docutils literal notranslate"><span class="pre">GpuObservation</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuObservation.__init__"><code class="docutils literal notranslate"><span class="pre">GpuObservation.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuObservation.from_dict"><code class="docutils literal notranslate"><span class="pre">GpuObservation.from_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuObservation.node_name"><code class="docutils literal notranslate"><span class="pre">GpuObservation.node_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuObservation.phase"><code class="docutils literal notranslate"><span class="pre">GpuObservation.phase</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuObservation.snapshot"><code class="docutils literal notranslate"><span class="pre">GpuObservation.snapshot</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuPodCandidate"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuPodCandidate.__init__"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuPodCandidate.name"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate.name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuPodCandidate.namespace"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate.namespace</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuPodCandidate.node_name"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate.node_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuPodCandidate.phase"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate.phase</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuPodCandidate.requests_gpu"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate.requests_gpu</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuPodCandidate.uid"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate.uid</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuRestoration"><code class="docutils literal notranslate"><span class="pre">GpuRestoration</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuRestoration.__init__"><code class="docutils literal notranslate"><span class="pre">GpuRestoration.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuRestoration.from_dict"><code class="docutils literal notranslate"><span class="pre">GpuRestoration.from_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuRestoration.reason"><code class="docutils literal notranslate"><span class="pre">GpuRestoration.reason</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuRestoration.status"><code class="docutils literal notranslate"><span class="pre">GpuRestoration.status</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuScenarioTelemetry"><code class="docutils literal notranslate"><span class="pre">GpuScenarioTelemetry</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuScenarioTelemetry.__init__"><code class="docutils literal notranslate"><span class="pre">GpuScenarioTelemetry.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuScenarioTelemetry.fault_type"><code class="docutils literal notranslate"><span class="pre">GpuScenarioTelemetry.fault_type</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuScenarioTelemetry.from_dict"><code class="docutils literal notranslate"><span class="pre">GpuScenarioTelemetry.from_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuScenarioTelemetry.observations"><code class="docutils literal notranslate"><span class="pre">GpuScenarioTelemetry.observations</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuScenarioTelemetry.workers"><code class="docutils literal notranslate"><span class="pre">GpuScenarioTelemetry.workers</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuSnapshot"><code class="docutils literal notranslate"><span class="pre">GpuSnapshot</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuSnapshot.__init__"><code class="docutils literal notranslate"><span class="pre">GpuSnapshot.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuSnapshot.context"><code class="docutils literal notranslate"><span class="pre">GpuSnapshot.context</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuSnapshot.errors"><code class="docutils literal notranslate"><span class="pre">GpuSnapshot.errors</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuSnapshot.from_dict"><code class="docutils literal notranslate"><span class="pre">GpuSnapshot.from_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuSnapshot.measurements"><code class="docutils literal notranslate"><span class="pre">GpuSnapshot.measurements</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuSnapshot.observed_at"><code class="docutils literal notranslate"><span class="pre">GpuSnapshot.observed_at</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuWorkerTelemetry"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuWorkerTelemetry.__init__"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuWorkerTelemetry.device_execution_stats"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.device_execution_stats</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuWorkerTelemetry.device_restorations"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.device_restorations</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuWorkerTelemetry.from_dict"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.from_dict()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuWorkerTelemetry.node_name"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.node_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuWorkerTelemetry.observation_errors"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.observation_errors</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuWorkerTelemetry.phase"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.phase</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuWorkerTelemetry.pod_deleted"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.pod_deleted</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.GpuWorkerTelemetry.restoration_safe"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.restoration_safe</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.LocalNvmlSource"><code class="docutils literal notranslate"><span class="pre">LocalNvmlSource</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.LocalNvmlSource.__init__"><code class="docutils literal notranslate"><span class="pre">LocalNvmlSource.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.LocalNvmlSource.collect"><code class="docutils literal notranslate"><span class="pre">LocalNvmlSource.collect()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.LocalNvmlSource.module"><code class="docutils literal notranslate"><span class="pre">LocalNvmlSource.module</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Measurement"><code class="docutils literal notranslate"><span class="pre">Measurement</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Measurement.__init__"><code class="docutils literal notranslate"><span class="pre">Measurement.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Measurement.alternatives"><code class="docutils literal notranslate"><span class="pre">Measurement.alternatives</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Measurement.device_uuid"><code class="docutils literal notranslate"><span class="pre">Measurement.device_uuid</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Measurement.field"><code class="docutils literal notranslate"><span class="pre">Measurement.field</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Measurement.observed_at"><code class="docutils literal notranslate"><span class="pre">Measurement.observed_at</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Measurement.reason"><code class="docutils literal notranslate"><span class="pre">Measurement.reason</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Measurement.scope"><code class="docutils literal notranslate"><span class="pre">Measurement.scope</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Measurement.source"><code class="docutils literal notranslate"><span class="pre">Measurement.source</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Measurement.status"><code class="docutils literal notranslate"><span class="pre">Measurement.status</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Measurement.unit"><code class="docutils literal notranslate"><span class="pre">Measurement.unit</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Measurement.value"><code class="docutils literal notranslate"><span class="pre">Measurement.value</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.Measurement.value_type"><code class="docutils literal notranslate"><span class="pre">Measurement.value_type</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.NvidiaGpuInspector"><code class="docutils literal notranslate"><span class="pre">NvidiaGpuInspector</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.NvidiaGpuInspector.__init__"><code class="docutils literal notranslate"><span class="pre">NvidiaGpuInspector.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.NvidiaGpuInspector.discover_inventory"><code class="docutils literal notranslate"><span class="pre">NvidiaGpuInspector.discover_inventory()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.NvidiaGpuInspector.from_kubeconfig"><code class="docutils literal notranslate"><span class="pre">NvidiaGpuInspector.from_kubeconfig()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.NvidiaGpuInspector.resolve_container"><code class="docutils literal notranslate"><span class="pre">NvidiaGpuInspector.resolve_container()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.NvidiaGpuInspector.snapshot"><code class="docutils literal notranslate"><span class="pre">NvidiaGpuInspector.snapshot()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.WorkloadMapping"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping</span></code></a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.WorkloadMapping.__init__"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.__init__()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.WorkloadMapping.container_name"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.container_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.WorkloadMapping.context"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.context</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.WorkloadMapping.mapping_source"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.mapping_source</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.WorkloadMapping.namespace"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.namespace</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.WorkloadMapping.node_name"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.node_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.WorkloadMapping.observed_at"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.observed_at</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.WorkloadMapping.parent_gpu_uuids"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.parent_gpu_uuids</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.WorkloadMapping.pod_name"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.pod_name</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.WorkloadMapping.reason"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.reason</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.WorkloadMapping.status"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.status</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.WorkloadMapping.visible_device_uuids"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.visible_device_uuids</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.is_gpu_resource"><code class="docutils literal notranslate"><span class="pre">is_gpu_resource()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.list_gpu_nodes"><code class="docutils literal notranslate"><span class="pre">list_gpu_nodes()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.list_gpu_pod_candidates"><code class="docutils literal notranslate"><span class="pre">list_gpu_pod_candidates()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html#krkn_lib.gpu.snapshot_local_gpus"><code class="docutils literal notranslate"><span class="pre">snapshot_local_gpus()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="krkn_lib.k8s.html">krkn_lib.k8s package</a><ul>
@@ -231,6 +460,31 @@
 <li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_deploy_io_throttle_pod.html#krkn_lib.tests.test_deploy_io_throttle_pod.TestDeployIoThrottlePod"><code class="docutils literal notranslate"><span class="pre">TestDeployIoThrottlePod</span></code></a></li>
 </ul>
 </li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.tests.test_gpu_discovery.html">krkn_lib.tests.test_gpu_discovery module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_gpu_discovery.html#krkn_lib.tests.test_gpu_discovery.FakeApi"><code class="docutils literal notranslate"><span class="pre">FakeApi</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_gpu_discovery.html#krkn_lib.tests.test_gpu_discovery.FakeReader"><code class="docutils literal notranslate"><span class="pre">FakeReader</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_gpu_discovery.html#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests"><code class="docutils literal notranslate"><span class="pre">GpuDiscoveryTests</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_gpu_discovery.html#krkn_lib.tests.test_gpu_discovery.NvidiaParserTests"><code class="docutils literal notranslate"><span class="pre">NvidiaParserTests</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_gpu_discovery.html#krkn_lib.tests.test_gpu_discovery.PodReaderTests"><code class="docutils literal notranslate"><span class="pre">PodReaderTests</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_gpu_discovery.html#krkn_lib.tests.test_gpu_discovery.node"><code class="docutils literal notranslate"><span class="pre">node()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_gpu_discovery.html#krkn_lib.tests.test_gpu_discovery.pod"><code class="docutils literal notranslate"><span class="pre">pod()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.tests.test_gpu_local.html">krkn_lib.tests.test_gpu_local module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_gpu_local.html#krkn_lib.tests.test_gpu_local.LocalGpuSnapshotTests"><code class="docutils literal notranslate"><span class="pre">LocalGpuSnapshotTests</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.tests.test_gpu_metadata.html">krkn_lib.tests.test_gpu_metadata module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_gpu_metadata.html#krkn_lib.tests.test_gpu_metadata.GpuMetadataTests"><code class="docutils literal notranslate"><span class="pre">GpuMetadataTests</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_gpu_metadata.html#krkn_lib.tests.test_gpu_metadata.container"><code class="docutils literal notranslate"><span class="pre">container()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_gpu_metadata.html#krkn_lib.tests.test_gpu_metadata.node"><code class="docutils literal notranslate"><span class="pre">node()</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_gpu_metadata.html#krkn_lib.tests.test_gpu_metadata.pod"><code class="docutils literal notranslate"><span class="pre">pod()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.tests.test_gpu_telemetry.html">krkn_lib.tests.test_gpu_telemetry module</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_gpu_telemetry.html#krkn_lib.tests.test_gpu_telemetry.GpuTelemetryTests"><code class="docutils literal notranslate"><span class="pre">GpuTelemetryTests</span></code></a></li>
+</ul>
+</li>
 <li class="toctree-l3"><a class="reference internal" href="krkn_lib.tests.test_image_verification.html">krkn_lib.tests.test_image_verification module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_image_verification.html#krkn_lib.tests.test_image_verification.ImageVerificationTests"><code class="docutils literal notranslate"><span class="pre">ImageVerificationTests</span></code></a></li>
 </ul>
@@ -242,6 +496,7 @@
 <li class="toctree-l3"><a class="reference internal" href="krkn_lib.tests.test_krkn_elastic.html">krkn_lib.tests.test_krkn_elastic module</a><ul>
 <li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_krkn_elastic.html#krkn_lib.tests.test_krkn_elastic.TestKrknElastic"><code class="docutils literal notranslate"><span class="pre">TestKrknElastic</span></code></a></li>
 <li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_krkn_elastic.html#krkn_lib.tests.test_krkn_elastic.TestKrknElasticOpenSearch"><code class="docutils literal notranslate"><span class="pre">TestKrknElasticOpenSearch</span></code></a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.test_krkn_elastic.html#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry"><code class="docutils literal notranslate"><span class="pre">TestKrknElasticTelemetry</span></code></a></li>
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="krkn_lib.tests.test_krkn_elastic_models.html">krkn_lib.tests.test_krkn_elastic_models module</a><ul>

@@ -1,0 +1,7 @@
+krkn\_lib.gpu.reader module
+===========================
+
+.. automodule:: krkn_lib.gpu.reader
+   :members:
+   :undoc-members:
+   :show-inheritance:

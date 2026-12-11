@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>krkn_lib.tests.test_gpu_discovery module &mdash; Krkn Foundation Library</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="_static/krkn-style.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=65841b19"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="krkn_lib.tests.test_gpu_local module" href="krkn_lib.tests.test_gpu_local.html" />
+    <link rel="prev" title="krkn_lib.tests.test_deploy_io_throttle_pod module" href="krkn_lib.tests.test_deploy_io_throttle_pod.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="modules.html">
+            
+              <img src="_static/redhat-chaos.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                v7.1.0
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="krkn_lib.html">krkn_lib package</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="krkn_lib.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.aws_tests.html">krkn_lib.aws_tests package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.elastic.html">krkn_lib.elastic package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html">krkn_lib.gpu package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.k8s.html">krkn_lib.k8s package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.models.html">krkn_lib.models package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.ocp.html">krkn_lib.ocp package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.prometheus.html">krkn_lib.prometheus package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.telemetry.html">krkn_lib.telemetry package</a></li>
+<li class="toctree-l3 current"><a class="reference internal" href="krkn_lib.tests.html">krkn_lib.tests package</a><ul class="current">
+<li class="toctree-l4 current"><a class="reference internal" href="krkn_lib.tests.html#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="krkn_lib.tests.html#module-krkn_lib.tests">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.utils.html">krkn_lib.utils package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.version.html">krkn_lib.version package</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.html#module-krkn_lib">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="gpu-discovery.html">NVIDIA GPU discovery</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="modules.html">Krkn Foundation Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="modules.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="krkn_lib.html">krkn_lib package</a></li>
+          <li class="breadcrumb-item"><a href="krkn_lib.tests.html">krkn_lib.tests package</a></li>
+      <li class="breadcrumb-item active">krkn_lib.tests.test_gpu_discovery module</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="module-krkn_lib.tests.test_gpu_discovery">
+<span id="krkn-lib-tests-test-gpu-discovery-module"></span><h1>krkn_lib.tests.test_gpu_discovery module<a class="headerlink" href="#module-krkn_lib.tests.test_gpu_discovery" title="Link to this heading"></a></h1>
+<p>GPU tests use fake sources; no cluster or GPU device is required.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.FakeApi">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.tests.test_gpu_discovery.</span></span><span class="sig-name descname"><span class="pre">FakeApi</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pods</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.FakeApi" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.FakeApi.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">nodes</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pods</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.FakeApi.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.FakeApi.connect_get_namespaced_pod_exec">
+<span class="sig-name descname"><span class="pre">connect_get_namespaced_pod_exec</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.FakeApi.connect_get_namespaced_pod_exec" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.FakeApi.list_namespaced_pod">
+<span class="sig-name descname"><span class="pre">list_namespaced_pod</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">namespace</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.FakeApi.list_namespaced_pod" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.FakeApi.list_node">
+<span class="sig-name descname"><span class="pre">list_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.FakeApi.list_node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.FakeApi.list_pod_for_all_namespaces">
+<span class="sig-name descname"><span class="pre">list_pod_for_all_namespaces</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.FakeApi.list_pod_for_all_namespaces" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.FakeApi.read_namespaced_pod">
+<span class="sig-name descname"><span class="pre">read_namespaced_pod</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">namespace</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.FakeApi.read_namespaced_pod" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.FakeApi.read_node">
+<span class="sig-name descname"><span class="pre">read_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.FakeApi.read_node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.FakeReader">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.tests.test_gpu_discovery.</span></span><span class="sig-name descname"><span class="pre">FakeReader</span></span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.FakeReader" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.FakeReader.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.FakeReader.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.FakeReader.node_source">
+<span class="sig-name descname"><span class="pre">node_source</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'pod-exec:gpu-operator/nvidia-driver-daemonset-abc/nvidia-driver-ctr'</span></em><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.FakeReader.node_source" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.FakeReader.query_container">
+<span class="sig-name descname"><span class="pre">query_container</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">namespace</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pod_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">container_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout_seconds</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.FakeReader.query_container" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.FakeReader.query_node">
+<span class="sig-name descname"><span class="pre">query_node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout_seconds</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.FakeReader.query_node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.tests.test_gpu_discovery.</span></span><span class="sig-name descname"><span class="pre">GpuDiscoveryTests</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.setUp">
+<span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.setUp" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up the test fixture before exercising it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_conflicting_capacity_and_model_are_reported">
+<span class="sig-name descname"><span class="pre">test_conflicting_capacity_and_model_are_reported</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_conflicting_capacity_and_model_are_reported" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_container_mapping_keeps_overridden_reader_interface">
+<span class="sig-name descname"><span class="pre">test_container_mapping_keeps_overridden_reader_interface</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_container_mapping_keeps_overridden_reader_interface" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_container_mapping_keeps_standalone_gpu_with_mig">
+<span class="sig-name descname"><span class="pre">test_container_mapping_keeps_standalone_gpu_with_mig</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_container_mapping_keeps_standalone_gpu_with_mig" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_container_mapping_passes_remaining_time_to_injected_reader">
+<span class="sig-name descname"><span class="pre">test_container_mapping_passes_remaining_time_to_injected_reader</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_container_mapping_passes_remaining_time_to_injected_reader" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_container_mapping_requires_positive_timeout">
+<span class="sig-name descname"><span class="pre">test_container_mapping_requires_positive_timeout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_container_mapping_requires_positive_timeout" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_container_mapping_stops_when_pod_read_exhausts_deadline">
+<span class="sig-name descname"><span class="pre">test_container_mapping_stops_when_pod_read_exhausts_deadline</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_container_mapping_stops_when_pod_read_exhausts_deadline" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_container_mapping_uses_mig_uuid_not_parent">
+<span class="sig-name descname"><span class="pre">test_container_mapping_uses_mig_uuid_not_parent</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_container_mapping_uses_mig_uuid_not_parent" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_default_reader_reuses_discovery_pod_list_for_node_queries">
+<span class="sig-name descname"><span class="pre">test_default_reader_reuses_discovery_pod_list_for_node_queries</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_default_reader_reuses_discovery_pod_list_for_node_queries" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_default_reader_reuses_pod_read_for_container_mapping">
+<span class="sig-name descname"><span class="pre">test_default_reader_reuses_pod_read_for_container_mapping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_default_reader_reuses_pod_read_for_container_mapping" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_disappeared_device_is_unavailable_in_fresh_snapshot">
+<span class="sig-name descname"><span class="pre">test_disappeared_device_is_unavailable_in_fresh_snapshot</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_disappeared_device_is_unavailable_in_fresh_snapshot" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_discovery_marks_node_unavailable_if_topology_hits_deadline">
+<span class="sig-name descname"><span class="pre">test_discovery_marks_node_unavailable_if_topology_hits_deadline</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_discovery_marks_node_unavailable_if_topology_hits_deadline" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_discovery_shares_deadline_across_pod_and_node_lists">
+<span class="sig-name descname"><span class="pre">test_discovery_shares_deadline_across_pod_and_node_lists</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_discovery_shares_deadline_across_pod_and_node_lists" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_discovery_shares_deadline_across_reads_and_node_queries">
+<span class="sig-name descname"><span class="pre">test_discovery_shares_deadline_across_reads_and_node_queries</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_discovery_shares_deadline_across_reads_and_node_queries" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_discovery_stops_selected_reads_when_deadline_expires">
+<span class="sig-name descname"><span class="pre">test_discovery_stops_selected_reads_when_deadline_expires</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_discovery_stops_selected_reads_when_deadline_expires" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_evidence_serialization_rejects_non_json_values">
+<span class="sig-name descname"><span class="pre">test_evidence_serialization_rejects_non_json_values</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_evidence_serialization_rejects_non_json_values" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_explicit_access_pod_takes_precedence_over_discovery_seed">
+<span class="sig-name descname"><span class="pre">test_explicit_access_pod_takes_precedence_over_discovery_seed</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_explicit_access_pod_takes_precedence_over_discovery_seed" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_fresh_discovery_pod_list_replaces_cached_driver">
+<span class="sig-name descname"><span class="pre">test_fresh_discovery_pod_list_replaces_cached_driver</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_fresh_discovery_pod_list_replaces_cached_driver" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_known_node_survives_later_api_failure">
+<span class="sig-name descname"><span class="pre">test_known_node_survives_later_api_failure</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_known_node_survives_later_api_failure" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_kubeconfig_uses_named_context_without_persisting_credentials">
+<span class="sig-name descname"><span class="pre">test_kubeconfig_uses_named_context_without_persisting_credentials</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_kubeconfig_uses_named_context_without_persisting_credentials" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_kubernetes_exec_error_excludes_handshake_headers">
+<span class="sig-name descname"><span class="pre">test_kubernetes_exec_error_excludes_handshake_headers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_kubernetes_exec_error_excludes_handshake_headers" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_local_nvml_discovery_keeps_node_when_deadline_expires">
+<span class="sig-name descname"><span class="pre">test_local_nvml_discovery_keeps_node_when_deadline_expires</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_local_nvml_discovery_keeps_node_when_deadline_expires" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_local_nvml_snapshot_returns_when_deadline_expires">
+<span class="sig-name descname"><span class="pre">test_local_nvml_snapshot_returns_when_deadline_expires</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_local_nvml_snapshot_returns_when_deadline_expires" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_local_nvml_source_is_bound_to_explicit_node">
+<span class="sig-name descname"><span class="pre">test_local_nvml_source_is_bound_to_explicit_node</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_local_nvml_source_is_bound_to_explicit_node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_mig_and_sharing_do_not_increase_physical_count">
+<span class="sig-name descname"><span class="pre">test_mig_and_sharing_do_not_increase_physical_count</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_mig_and_sharing_do_not_increase_physical_count" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_missing_metric_and_json_round_trip">
+<span class="sig-name descname"><span class="pre">test_missing_metric_and_json_round_trip</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_missing_metric_and_json_round_trip" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_missing_snapshot_measurements_have_stable_order">
+<span class="sig-name descname"><span class="pre">test_missing_snapshot_measurements_have_stable_order</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_missing_snapshot_measurements_have_stable_order" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_nvml_clock_control_finds_later_supported_pair">
+<span class="sig-name descname"><span class="pre">test_nvml_clock_control_finds_later_supported_pair</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_nvml_clock_control_finds_later_supported_pair" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_nvml_clock_control_is_unavailable_after_failed_queries">
+<span class="sig-name descname"><span class="pre">test_nvml_clock_control_is_unavailable_after_failed_queries</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_nvml_clock_control_is_unavailable_after_failed_queries" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_nvml_clock_control_is_unknown_with_unsupported_and_empty">
+<span class="sig-name descname"><span class="pre">test_nvml_clock_control_is_unknown_with_unsupported_and_empty</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_nvml_clock_control_is_unknown_with_unsupported_and_empty" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_nvml_reports_control_capabilities_without_setting_devices">
+<span class="sig-name descname"><span class="pre">test_nvml_reports_control_capabilities_without_setting_devices</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_nvml_reports_control_capabilities_without_setting_devices" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_partial_device_query_failure_keeps_kubernetes_node">
+<span class="sig-name descname"><span class="pre">test_partial_device_query_failure_keeps_kubernetes_node</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_partial_device_query_failure_keeps_kubernetes_node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_snapshot_failure_preserves_field_identity">
+<span class="sig-name descname"><span class="pre">test_snapshot_failure_preserves_field_identity</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_snapshot_failure_preserves_field_identity" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_topology_failure_keeps_physical_inventory">
+<span class="sig-name descname"><span class="pre">test_topology_failure_keeps_physical_inventory</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_topology_failure_keeps_physical_inventory" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_unready_node_keeps_inventory_without_driver_access">
+<span class="sig-name descname"><span class="pre">test_unready_node_keeps_inventory_without_driver_access</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_unready_node_keeps_inventory_without_driver_access" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_zero_allocatable_node_remains_and_zero_metric_is_available">
+<span class="sig-name descname"><span class="pre">test_zero_allocatable_node_remains_and_zero_metric_is_available</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.GpuDiscoveryTests.test_zero_allocatable_node_remains_and_zero_metric_is_available" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.NvidiaParserTests">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.tests.test_gpu_discovery.</span></span><span class="sig-name descname"><span class="pre">NvidiaParserTests</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.NvidiaParserTests" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.NvidiaParserTests.test_capabilities_mirror_physical_measurement_status">
+<span class="sig-name descname"><span class="pre">test_capabilities_mirror_physical_measurement_status</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.NvidiaParserTests.test_capabilities_mirror_physical_measurement_status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.NvidiaParserTests.test_gpu_power_readings_from_recent_nvidia_xml">
+<span class="sig-name descname"><span class="pre">test_gpu_power_readings_from_recent_nvidia_xml</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.NvidiaParserTests.test_gpu_power_readings_from_recent_nvidia_xml" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.NvidiaParserTests.test_list_and_xml_keep_mig_separate">
+<span class="sig-name descname"><span class="pre">test_list_and_xml_keep_mig_separate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.NvidiaParserTests.test_list_and_xml_keep_mig_separate" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.NvidiaParserTests.test_unrecognized_output_is_not_zero">
+<span class="sig-name descname"><span class="pre">test_unrecognized_output_is_not_zero</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.NvidiaParserTests.test_unrecognized_output_is_not_zero" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.NvidiaParserTests.test_xml_nested_na_clock_range_is_unsupported">
+<span class="sig-name descname"><span class="pre">test_xml_nested_na_clock_range_is_unsupported</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.NvidiaParserTests.test_xml_nested_na_clock_range_is_unsupported" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.NvidiaParserTests.test_xml_reports_control_capabilities_from_read_only_ranges">
+<span class="sig-name descname"><span class="pre">test_xml_reports_control_capabilities_from_read_only_ranges</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.NvidiaParserTests.test_xml_reports_control_capabilities_from_read_only_ranges" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.PodReaderTests">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.tests.test_gpu_discovery.</span></span><span class="sig-name descname"><span class="pre">PodReaderTests</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.PodReaderTests" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.PodReaderTests.test_auto_discovered_driver_is_cached_per_node">
+<span class="sig-name descname"><span class="pre">test_auto_discovered_driver_is_cached_per_node</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.PodReaderTests.test_auto_discovered_driver_is_cached_per_node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.PodReaderTests.test_container_query_rejects_setting_command_before_pod_lookup">
+<span class="sig-name descname"><span class="pre">test_container_query_rejects_setting_command_before_pod_lookup</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.PodReaderTests.test_container_query_rejects_setting_command_before_pod_lookup" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.PodReaderTests.test_exec_reads_exit_code_and_timeout">
+<span class="sig-name descname"><span class="pre">test_exec_reads_exit_code_and_timeout</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.PodReaderTests.test_exec_reads_exit_code_and_timeout" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.PodReaderTests.test_explicit_access_pod_must_be_on_selected_node">
+<span class="sig-name descname"><span class="pre">test_explicit_access_pod_must_be_on_selected_node</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.PodReaderTests.test_explicit_access_pod_must_be_on_selected_node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.PodReaderTests.test_failed_exec_evicts_cached_driver">
+<span class="sig-name descname"><span class="pre">test_failed_exec_evicts_cached_driver</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.PodReaderTests.test_failed_exec_evicts_cached_driver" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.PodReaderTests.test_node_query_rejects_setting_command_before_pod_lookup">
+<span class="sig-name descname"><span class="pre">test_node_query_rejects_setting_command_before_pod_lookup</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.PodReaderTests.test_node_query_rejects_setting_command_before_pod_lookup" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.node">
+<span class="sig-prename descclassname"><span class="pre">krkn_lib.tests.test_gpu_discovery.</span></span><span class="sig-name descname"><span class="pre">node</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gpu-node'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capacity</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">allocatable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.node" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_gpu_discovery.pod">
+<span class="sig-prename descclassname"><span class="pre">krkn_lib.tests.test_gpu_discovery.</span></span><span class="sig-name descname"><span class="pre">pod</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">namespace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'gpu-operator'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">container</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'nvidia-driver-ctr'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_gpu_discovery.pod" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="krkn_lib.tests.test_deploy_io_throttle_pod.html" class="btn btn-neutral float-left" title="krkn_lib.tests.test_deploy_io_throttle_pod module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="krkn_lib.tests.test_gpu_local.html" class="btn btn-neutral float-right" title="krkn_lib.tests.test_gpu_local module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Red Hat Chaos Team.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

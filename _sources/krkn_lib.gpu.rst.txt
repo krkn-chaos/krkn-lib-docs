@@ -1,0 +1,27 @@
+krkn\_lib.gpu package
+=====================
+
+Submodules
+----------
+
+.. toctree::
+   :maxdepth: 4
+
+   krkn_lib.gpu.inspector
+   krkn_lib.gpu.inventory
+   krkn_lib.gpu.local
+   krkn_lib.gpu.metadata
+   krkn_lib.gpu.models
+   krkn_lib.gpu.nvml
+   krkn_lib.gpu.parsers
+   krkn_lib.gpu.reader
+   krkn_lib.gpu.resources
+   krkn_lib.gpu.telemetry
+
+Module contents
+---------------
+
+.. automodule:: krkn_lib.gpu
+   :members:
+   :undoc-members:
+   :show-inheritance:

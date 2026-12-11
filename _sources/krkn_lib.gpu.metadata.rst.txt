@@ -1,0 +1,7 @@
+krkn\_lib.gpu.metadata module
+=============================
+
+.. automodule:: krkn_lib.gpu.metadata
+   :members:
+   :undoc-members:
+   :show-inheritance:

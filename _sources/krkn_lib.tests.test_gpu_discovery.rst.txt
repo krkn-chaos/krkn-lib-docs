@@ -1,0 +1,7 @@
+krkn\_lib.tests.test\_gpu\_discovery module
+===========================================
+
+.. automodule:: krkn_lib.tests.test_gpu_discovery
+   :members:
+   :undoc-members:
+   :show-inheritance:

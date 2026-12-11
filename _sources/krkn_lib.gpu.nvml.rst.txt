@@ -1,0 +1,7 @@
+krkn\_lib.gpu.nvml module
+=========================
+
+.. automodule:: krkn_lib.gpu.nvml
+   :members:
+   :undoc-members:
+   :show-inheritance:

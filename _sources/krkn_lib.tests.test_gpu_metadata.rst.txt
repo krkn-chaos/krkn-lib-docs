@@ -1,0 +1,7 @@
+krkn\_lib.tests.test\_gpu\_metadata module
+==========================================
+
+.. automodule:: krkn_lib.tests.test_gpu_metadata
+   :members:
+   :undoc-members:
+   :show-inheritance:

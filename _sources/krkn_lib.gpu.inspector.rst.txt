@@ -1,0 +1,7 @@
+krkn\_lib.gpu.inspector module
+==============================
+
+.. automodule:: krkn_lib.gpu.inspector
+   :members:
+   :undoc-members:
+   :show-inheritance:

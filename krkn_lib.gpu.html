@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+  <meta charset="utf-8" /><meta name="generator" content="Docutils 0.18.1: http://docutils.sourceforge.net/" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>krkn_lib.gpu package &mdash; Krkn Foundation Library</title>
+      <link rel="stylesheet" href="_static/pygments.css" type="text/css" />
+      <link rel="stylesheet" href="_static/css/theme.css" type="text/css" />
+      <link rel="stylesheet" href="_static/krkn-style.css" type="text/css" />
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=65841b19"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="krkn_lib.gpu.inspector module" href="krkn_lib.gpu.inspector.html" />
+    <link rel="prev" title="krkn_lib.elastic.krkn_elastic module" href="krkn_lib.elastic.krkn_elastic.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="modules.html">
+            
+              <img src="_static/redhat-chaos.png" class="logo" alt="Logo"/>
+          </a>
+              <div class="version">
+                v7.1.0
+              </div>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="krkn_lib.html">krkn_lib package</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="krkn_lib.html#subpackages">Subpackages</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.aws_tests.html">krkn_lib.aws_tests package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.elastic.html">krkn_lib.elastic package</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">krkn_lib.gpu package</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#submodules">Submodules</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#module-krkn_lib.gpu">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.k8s.html">krkn_lib.k8s package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.models.html">krkn_lib.models package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.ocp.html">krkn_lib.ocp package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.prometheus.html">krkn_lib.prometheus package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.telemetry.html">krkn_lib.telemetry package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.tests.html">krkn_lib.tests package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.utils.html">krkn_lib.utils package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.version.html">krkn_lib.version package</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.html#module-krkn_lib">Module contents</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="gpu-discovery.html">NVIDIA GPU discovery</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="modules.html">Krkn Foundation Library</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="modules.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="krkn_lib.html">krkn_lib package</a></li>
+      <li class="breadcrumb-item active">krkn_lib.gpu package</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="krkn-lib-gpu-package">
+<h1>krkn_lib.gpu package<a class="headerlink" href="#krkn-lib-gpu-package" title="Link to this heading"></a></h1>
+<section id="submodules">
+<h2>Submodules<a class="headerlink" href="#submodules" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="krkn_lib.gpu.inspector.html">krkn_lib.gpu.inspector module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.inspector.html#krkn_lib.gpu.inspector.NvidiaGpuInspector"><code class="docutils literal notranslate"><span class="pre">NvidiaGpuInspector</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.inspector.html#krkn_lib.gpu.inspector.NvidiaGpuInspector.__init__"><code class="docutils literal notranslate"><span class="pre">NvidiaGpuInspector.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.inspector.html#krkn_lib.gpu.inspector.NvidiaGpuInspector.discover_inventory"><code class="docutils literal notranslate"><span class="pre">NvidiaGpuInspector.discover_inventory()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.inspector.html#krkn_lib.gpu.inspector.NvidiaGpuInspector.from_kubeconfig"><code class="docutils literal notranslate"><span class="pre">NvidiaGpuInspector.from_kubeconfig()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.inspector.html#krkn_lib.gpu.inspector.NvidiaGpuInspector.resolve_container"><code class="docutils literal notranslate"><span class="pre">NvidiaGpuInspector.resolve_container()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.inspector.html#krkn_lib.gpu.inspector.NvidiaGpuInspector.snapshot"><code class="docutils literal notranslate"><span class="pre">NvidiaGpuInspector.snapshot()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="krkn_lib.gpu.inventory.html">krkn_lib.gpu.inventory module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.inventory.html#krkn_lib.gpu.inventory.is_candidate"><code class="docutils literal notranslate"><span class="pre">is_candidate()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.inventory.html#krkn_lib.gpu.inventory.merge_devices"><code class="docutils literal notranslate"><span class="pre">merge_devices()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.inventory.html#krkn_lib.gpu.inventory.node_from_kubernetes"><code class="docutils literal notranslate"><span class="pre">node_from_kubernetes()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.inventory.html#krkn_lib.gpu.inventory.stack_components"><code class="docutils literal notranslate"><span class="pre">stack_components()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="krkn_lib.gpu.local.html">krkn_lib.gpu.local module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.local.html#krkn_lib.gpu.local.snapshot_local_gpus"><code class="docutils literal notranslate"><span class="pre">snapshot_local_gpus()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="krkn_lib.gpu.metadata.html">krkn_lib.gpu.metadata module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.GpuPodCandidate"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.GpuPodCandidate.__init__"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.GpuPodCandidate.name"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.GpuPodCandidate.namespace"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate.namespace</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.GpuPodCandidate.node_name"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate.node_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.GpuPodCandidate.phase"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate.phase</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.GpuPodCandidate.requests_gpu"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate.requests_gpu</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.GpuPodCandidate.uid"><code class="docutils literal notranslate"><span class="pre">GpuPodCandidate.uid</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.list_gpu_nodes"><code class="docutils literal notranslate"><span class="pre">list_gpu_nodes()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.list_gpu_pod_candidates"><code class="docutils literal notranslate"><span class="pre">list_gpu_pod_candidates()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.normalize_count"><code class="docutils literal notranslate"><span class="pre">normalize_count()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="krkn_lib.gpu.models.html">krkn_lib.gpu.models module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Availability"><code class="docutils literal notranslate"><span class="pre">Availability</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Availability.AVAILABLE"><code class="docutils literal notranslate"><span class="pre">Availability.AVAILABLE</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Availability.UNAVAILABLE"><code class="docutils literal notranslate"><span class="pre">Availability.UNAVAILABLE</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Availability.UNKNOWN"><code class="docutils literal notranslate"><span class="pre">Availability.UNKNOWN</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Availability.UNSUPPORTED"><code class="docutils literal notranslate"><span class="pre">Availability.UNSUPPORTED</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Capability"><code class="docutils literal notranslate"><span class="pre">Capability</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Capability.__init__"><code class="docutils literal notranslate"><span class="pre">Capability.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Capability.device_uuid"><code class="docutils literal notranslate"><span class="pre">Capability.device_uuid</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Capability.name"><code class="docutils literal notranslate"><span class="pre">Capability.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Capability.reason"><code class="docutils literal notranslate"><span class="pre">Capability.reason</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Capability.source"><code class="docutils literal notranslate"><span class="pre">Capability.source</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Capability.status"><code class="docutils literal notranslate"><span class="pre">Capability.status</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Conflict"><code class="docutils literal notranslate"><span class="pre">Conflict</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Conflict.__init__"><code class="docutils literal notranslate"><span class="pre">Conflict.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Conflict.evidence"><code class="docutils literal notranslate"><span class="pre">Conflict.evidence</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Conflict.field"><code class="docutils literal notranslate"><span class="pre">Conflict.field</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Conflict.reason"><code class="docutils literal notranslate"><span class="pre">Conflict.reason</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Evidence"><code class="docutils literal notranslate"><span class="pre">Evidence</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Evidence.__init__"><code class="docutils literal notranslate"><span class="pre">Evidence.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Evidence.observed_at"><code class="docutils literal notranslate"><span class="pre">Evidence.observed_at</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Evidence.source"><code class="docutils literal notranslate"><span class="pre">Evidence.source</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Evidence.value"><code class="docutils literal notranslate"><span class="pre">Evidence.value</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuInventory"><code class="docutils literal notranslate"><span class="pre">GpuInventory</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuInventory.__init__"><code class="docutils literal notranslate"><span class="pre">GpuInventory.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuInventory.context"><code class="docutils literal notranslate"><span class="pre">GpuInventory.context</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuInventory.errors"><code class="docutils literal notranslate"><span class="pre">GpuInventory.errors</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuInventory.nodes"><code class="docutils literal notranslate"><span class="pre">GpuInventory.nodes</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuInventory.observed_at"><code class="docutils literal notranslate"><span class="pre">GpuInventory.observed_at</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode"><code class="docutils literal notranslate"><span class="pre">GpuNode</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.__init__"><code class="docutils literal notranslate"><span class="pre">GpuNode.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.capabilities"><code class="docutils literal notranslate"><span class="pre">GpuNode.capabilities</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.conflicts"><code class="docutils literal notranslate"><span class="pre">GpuNode.conflicts</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.labels"><code class="docutils literal notranslate"><span class="pre">GpuNode.labels</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.mig_partitions"><code class="docutils literal notranslate"><span class="pre">GpuNode.mig_partitions</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.name"><code class="docutils literal notranslate"><span class="pre">GpuNode.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.physical_gpus"><code class="docutils literal notranslate"><span class="pre">GpuNode.physical_gpus</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.reason"><code class="docutils literal notranslate"><span class="pre">GpuNode.reason</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.resources"><code class="docutils literal notranslate"><span class="pre">GpuNode.resources</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.sharing"><code class="docutils literal notranslate"><span class="pre">GpuNode.sharing</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.stack"><code class="docutils literal notranslate"><span class="pre">GpuNode.stack</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.status"><code class="docutils literal notranslate"><span class="pre">GpuNode.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.topology"><code class="docutils literal notranslate"><span class="pre">GpuNode.topology</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.topology_reason"><code class="docutils literal notranslate"><span class="pre">GpuNode.topology_reason</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.topology_status"><code class="docutils literal notranslate"><span class="pre">GpuNode.topology_status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode.uid"><code class="docutils literal notranslate"><span class="pre">GpuNode.uid</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuSnapshot"><code class="docutils literal notranslate"><span class="pre">GpuSnapshot</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuSnapshot.__init__"><code class="docutils literal notranslate"><span class="pre">GpuSnapshot.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuSnapshot.context"><code class="docutils literal notranslate"><span class="pre">GpuSnapshot.context</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuSnapshot.errors"><code class="docutils literal notranslate"><span class="pre">GpuSnapshot.errors</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuSnapshot.from_dict"><code class="docutils literal notranslate"><span class="pre">GpuSnapshot.from_dict()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuSnapshot.measurements"><code class="docutils literal notranslate"><span class="pre">GpuSnapshot.measurements</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuSnapshot.observed_at"><code class="docutils literal notranslate"><span class="pre">GpuSnapshot.observed_at</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack"><code class="docutils literal notranslate"><span class="pre">GpuStack</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack.__init__"><code class="docutils literal notranslate"><span class="pre">GpuStack.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack.components"><code class="docutils literal notranslate"><span class="pre">GpuStack.components</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack.cuda_driver_status"><code class="docutils literal notranslate"><span class="pre">GpuStack.cuda_driver_status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack.cuda_driver_supported_version"><code class="docutils literal notranslate"><span class="pre">GpuStack.cuda_driver_supported_version</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack.cuda_toolkit_status"><code class="docutils literal notranslate"><span class="pre">GpuStack.cuda_toolkit_status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack.cuda_toolkit_version"><code class="docutils literal notranslate"><span class="pre">GpuStack.cuda_toolkit_version</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack.driver_status"><code class="docutils literal notranslate"><span class="pre">GpuStack.driver_status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack.driver_version"><code class="docutils literal notranslate"><span class="pre">GpuStack.driver_version</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack.operator_namespace"><code class="docutils literal notranslate"><span class="pre">GpuStack.operator_namespace</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack.operator_present"><code class="docutils literal notranslate"><span class="pre">GpuStack.operator_present</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack.operator_status"><code class="docutils literal notranslate"><span class="pre">GpuStack.operator_status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack.reason"><code class="docutils literal notranslate"><span class="pre">GpuStack.reason</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack.tools"><code class="docutils literal notranslate"><span class="pre">GpuStack.tools</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.JsonRecord"><code class="docutils literal notranslate"><span class="pre">JsonRecord</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.JsonRecord.to_dict"><code class="docutils literal notranslate"><span class="pre">JsonRecord.to_dict()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Measurement"><code class="docutils literal notranslate"><span class="pre">Measurement</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Measurement.__init__"><code class="docutils literal notranslate"><span class="pre">Measurement.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Measurement.alternatives"><code class="docutils literal notranslate"><span class="pre">Measurement.alternatives</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Measurement.device_uuid"><code class="docutils literal notranslate"><span class="pre">Measurement.device_uuid</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Measurement.field"><code class="docutils literal notranslate"><span class="pre">Measurement.field</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Measurement.observed_at"><code class="docutils literal notranslate"><span class="pre">Measurement.observed_at</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Measurement.reason"><code class="docutils literal notranslate"><span class="pre">Measurement.reason</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Measurement.scope"><code class="docutils literal notranslate"><span class="pre">Measurement.scope</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Measurement.source"><code class="docutils literal notranslate"><span class="pre">Measurement.source</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Measurement.status"><code class="docutils literal notranslate"><span class="pre">Measurement.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Measurement.unit"><code class="docutils literal notranslate"><span class="pre">Measurement.unit</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Measurement.value"><code class="docutils literal notranslate"><span class="pre">Measurement.value</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Measurement.value_type"><code class="docutils literal notranslate"><span class="pre">Measurement.value_type</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.MigPartition"><code class="docutils literal notranslate"><span class="pre">MigPartition</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.MigPartition.__init__"><code class="docutils literal notranslate"><span class="pre">MigPartition.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.MigPartition.compute_instance_id"><code class="docutils literal notranslate"><span class="pre">MigPartition.compute_instance_id</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.MigPartition.gpu_instance_id"><code class="docutils literal notranslate"><span class="pre">MigPartition.gpu_instance_id</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.MigPartition.memory_total_bytes"><code class="docutils literal notranslate"><span class="pre">MigPartition.memory_total_bytes</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.MigPartition.observed_at"><code class="docutils literal notranslate"><span class="pre">MigPartition.observed_at</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.MigPartition.parent_uuid"><code class="docutils literal notranslate"><span class="pre">MigPartition.parent_uuid</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.MigPartition.profile"><code class="docutils literal notranslate"><span class="pre">MigPartition.profile</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.MigPartition.reason"><code class="docutils literal notranslate"><span class="pre">MigPartition.reason</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.MigPartition.resource_name"><code class="docutils literal notranslate"><span class="pre">MigPartition.resource_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.MigPartition.source"><code class="docutils literal notranslate"><span class="pre">MigPartition.source</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.MigPartition.status"><code class="docutils literal notranslate"><span class="pre">MigPartition.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.MigPartition.uuid"><code class="docutils literal notranslate"><span class="pre">MigPartition.uuid</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.PhysicalGpu"><code class="docutils literal notranslate"><span class="pre">PhysicalGpu</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.PhysicalGpu.__init__"><code class="docutils literal notranslate"><span class="pre">PhysicalGpu.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.PhysicalGpu.local_index"><code class="docutils literal notranslate"><span class="pre">PhysicalGpu.local_index</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.PhysicalGpu.memory_total_bytes"><code class="docutils literal notranslate"><span class="pre">PhysicalGpu.memory_total_bytes</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.PhysicalGpu.mig_enabled"><code class="docutils literal notranslate"><span class="pre">PhysicalGpu.mig_enabled</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.PhysicalGpu.model"><code class="docutils literal notranslate"><span class="pre">PhysicalGpu.model</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.PhysicalGpu.observed_at"><code class="docutils literal notranslate"><span class="pre">PhysicalGpu.observed_at</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.PhysicalGpu.pci_bus_id"><code class="docutils literal notranslate"><span class="pre">PhysicalGpu.pci_bus_id</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.PhysicalGpu.reason"><code class="docutils literal notranslate"><span class="pre">PhysicalGpu.reason</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.PhysicalGpu.source"><code class="docutils literal notranslate"><span class="pre">PhysicalGpu.source</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.PhysicalGpu.status"><code class="docutils literal notranslate"><span class="pre">PhysicalGpu.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.PhysicalGpu.uuid"><code class="docutils literal notranslate"><span class="pre">PhysicalGpu.uuid</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.PhysicalGpu.vendor"><code class="docutils literal notranslate"><span class="pre">PhysicalGpu.vendor</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.ResourceCount"><code class="docutils literal notranslate"><span class="pre">ResourceCount</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.ResourceCount.__init__"><code class="docutils literal notranslate"><span class="pre">ResourceCount.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.ResourceCount.allocatable"><code class="docutils literal notranslate"><span class="pre">ResourceCount.allocatable</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.ResourceCount.capacity"><code class="docutils literal notranslate"><span class="pre">ResourceCount.capacity</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.ResourceCount.name"><code class="docutils literal notranslate"><span class="pre">ResourceCount.name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.ResourceCount.source"><code class="docutils literal notranslate"><span class="pre">ResourceCount.source</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.SharingConfig"><code class="docutils literal notranslate"><span class="pre">SharingConfig</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.SharingConfig.__init__"><code class="docutils literal notranslate"><span class="pre">SharingConfig.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.SharingConfig.evidence"><code class="docutils literal notranslate"><span class="pre">SharingConfig.evidence</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.SharingConfig.reason"><code class="docutils literal notranslate"><span class="pre">SharingConfig.reason</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.SharingConfig.renamed_resource"><code class="docutils literal notranslate"><span class="pre">SharingConfig.renamed_resource</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.SharingConfig.replicas"><code class="docutils literal notranslate"><span class="pre">SharingConfig.replicas</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.SharingConfig.resource_name"><code class="docutils literal notranslate"><span class="pre">SharingConfig.resource_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.SharingConfig.status"><code class="docutils literal notranslate"><span class="pre">SharingConfig.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.SharingConfig.strategy"><code class="docutils literal notranslate"><span class="pre">SharingConfig.strategy</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.StackComponent"><code class="docutils literal notranslate"><span class="pre">StackComponent</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.StackComponent.__init__"><code class="docutils literal notranslate"><span class="pre">StackComponent.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.StackComponent.image"><code class="docutils literal notranslate"><span class="pre">StackComponent.image</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.StackComponent.namespace"><code class="docutils literal notranslate"><span class="pre">StackComponent.namespace</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.StackComponent.node_name"><code class="docutils literal notranslate"><span class="pre">StackComponent.node_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.StackComponent.phase"><code class="docutils literal notranslate"><span class="pre">StackComponent.phase</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.StackComponent.pod_name"><code class="docutils literal notranslate"><span class="pre">StackComponent.pod_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.StackComponent.ready"><code class="docutils literal notranslate"><span class="pre">StackComponent.ready</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.StackComponent.role"><code class="docutils literal notranslate"><span class="pre">StackComponent.role</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.TopologyLink"><code class="docutils literal notranslate"><span class="pre">TopologyLink</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.TopologyLink.__init__"><code class="docutils literal notranslate"><span class="pre">TopologyLink.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.TopologyLink.cpu_affinity"><code class="docutils literal notranslate"><span class="pre">TopologyLink.cpu_affinity</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.TopologyLink.numa_affinity"><code class="docutils literal notranslate"><span class="pre">TopologyLink.numa_affinity</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.TopologyLink.peer"><code class="docutils literal notranslate"><span class="pre">TopologyLink.peer</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.TopologyLink.peer_kind"><code class="docutils literal notranslate"><span class="pre">TopologyLink.peer_kind</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.TopologyLink.relationship"><code class="docutils literal notranslate"><span class="pre">TopologyLink.relationship</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.TopologyLink.source"><code class="docutils literal notranslate"><span class="pre">TopologyLink.source</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.TopologyLink.source_uuid"><code class="docutils literal notranslate"><span class="pre">TopologyLink.source_uuid</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping.__init__"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping.container_name"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.container_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping.context"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.context</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping.mapping_source"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.mapping_source</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping.namespace"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.namespace</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping.node_name"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.node_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping.observed_at"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.observed_at</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping.parent_gpu_uuids"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.parent_gpu_uuids</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping.pod_name"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.pod_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping.reason"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.reason</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping.status"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.status</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping.visible_device_uuids"><code class="docutils literal notranslate"><span class="pre">WorkloadMapping.visible_device_uuids</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.utc_now"><code class="docutils literal notranslate"><span class="pre">utc_now()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="krkn_lib.gpu.nvml.html">krkn_lib.gpu.nvml module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.nvml.html#krkn_lib.gpu.nvml.LocalNvmlSource"><code class="docutils literal notranslate"><span class="pre">LocalNvmlSource</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.nvml.html#krkn_lib.gpu.nvml.LocalNvmlSource.__init__"><code class="docutils literal notranslate"><span class="pre">LocalNvmlSource.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.nvml.html#krkn_lib.gpu.nvml.LocalNvmlSource.collect"><code class="docutils literal notranslate"><span class="pre">LocalNvmlSource.collect()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.nvml.html#krkn_lib.gpu.nvml.LocalNvmlSource.module"><code class="docutils literal notranslate"><span class="pre">LocalNvmlSource.module</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="krkn_lib.gpu.parsers.html">krkn_lib.gpu.parsers module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.NvidiaQuery"><code class="docutils literal notranslate"><span class="pre">NvidiaQuery</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.NvidiaQuery.__init__"><code class="docutils literal notranslate"><span class="pre">NvidiaQuery.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.NvidiaQuery.capabilities"><code class="docutils literal notranslate"><span class="pre">NvidiaQuery.capabilities</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.NvidiaQuery.cuda_driver_supported_version"><code class="docutils literal notranslate"><span class="pre">NvidiaQuery.cuda_driver_supported_version</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.NvidiaQuery.driver_version"><code class="docutils literal notranslate"><span class="pre">NvidiaQuery.driver_version</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.NvidiaQuery.gpus"><code class="docutils literal notranslate"><span class="pre">NvidiaQuery.gpus</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.NvidiaQuery.measurements"><code class="docutils literal notranslate"><span class="pre">NvidiaQuery.measurements</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.NvidiaQuery.mig_partitions"><code class="docutils literal notranslate"><span class="pre">NvidiaQuery.mig_partitions</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.field_definition"><code class="docutils literal notranslate"><span class="pre">field_definition()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.parse_device_list"><code class="docutils literal notranslate"><span class="pre">parse_device_list()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.parse_gpu_xml"><code class="docutils literal notranslate"><span class="pre">parse_gpu_xml()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.parse_topology"><code class="docutils literal notranslate"><span class="pre">parse_topology()</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.supported_fields"><code class="docutils literal notranslate"><span class="pre">supported_fields()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="krkn_lib.gpu.reader.html">krkn_lib.gpu.reader module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.AccessPod"><code class="docutils literal notranslate"><span class="pre">AccessPod</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.AccessPod.__init__"><code class="docutils literal notranslate"><span class="pre">AccessPod.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.AccessPod.container_name"><code class="docutils literal notranslate"><span class="pre">AccessPod.container_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.AccessPod.namespace"><code class="docutils literal notranslate"><span class="pre">AccessPod.namespace</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.AccessPod.pod_name"><code class="docutils literal notranslate"><span class="pre">AccessPod.pod_name</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.GpuAccessError"><code class="docutils literal notranslate"><span class="pre">GpuAccessError</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.GpuQueryReader"><code class="docutils literal notranslate"><span class="pre">GpuQueryReader</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.GpuQueryReader.__init__"><code class="docutils literal notranslate"><span class="pre">GpuQueryReader.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.GpuQueryReader.query_container"><code class="docutils literal notranslate"><span class="pre">GpuQueryReader.query_container()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.GpuQueryReader.query_node"><code class="docutils literal notranslate"><span class="pre">GpuQueryReader.query_node()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.KubernetesPodReader"><code class="docutils literal notranslate"><span class="pre">KubernetesPodReader</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.KubernetesPodReader.__init__"><code class="docutils literal notranslate"><span class="pre">KubernetesPodReader.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.KubernetesPodReader.query_container"><code class="docutils literal notranslate"><span class="pre">KubernetesPodReader.query_container()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.KubernetesPodReader.query_node"><code class="docutils literal notranslate"><span class="pre">KubernetesPodReader.query_node()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.QueryResult"><code class="docutils literal notranslate"><span class="pre">QueryResult</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.QueryResult.__init__"><code class="docutils literal notranslate"><span class="pre">QueryResult.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.QueryResult.exit_code"><code class="docutils literal notranslate"><span class="pre">QueryResult.exit_code</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.QueryResult.source"><code class="docutils literal notranslate"><span class="pre">QueryResult.source</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.QueryResult.stderr"><code class="docutils literal notranslate"><span class="pre">QueryResult.stderr</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.QueryResult.stdout"><code class="docutils literal notranslate"><span class="pre">QueryResult.stdout</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.QueryResult.succeeded"><code class="docutils literal notranslate"><span class="pre">QueryResult.succeeded</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.QueryResult.timed_out"><code class="docutils literal notranslate"><span class="pre">QueryResult.timed_out</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="krkn_lib.gpu.resources.html">krkn_lib.gpu.resources module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.resources.html#krkn_lib.gpu.resources.is_gpu_resource"><code class="docutils literal notranslate"><span class="pre">is_gpu_resource()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="krkn_lib.gpu.telemetry.html">krkn_lib.gpu.telemetry module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuObservation"><code class="docutils literal notranslate"><span class="pre">GpuObservation</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuObservation.__init__"><code class="docutils literal notranslate"><span class="pre">GpuObservation.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuObservation.from_dict"><code class="docutils literal notranslate"><span class="pre">GpuObservation.from_dict()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuObservation.node_name"><code class="docutils literal notranslate"><span class="pre">GpuObservation.node_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuObservation.phase"><code class="docutils literal notranslate"><span class="pre">GpuObservation.phase</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuObservation.snapshot"><code class="docutils literal notranslate"><span class="pre">GpuObservation.snapshot</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuRestoration"><code class="docutils literal notranslate"><span class="pre">GpuRestoration</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuRestoration.__init__"><code class="docutils literal notranslate"><span class="pre">GpuRestoration.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuRestoration.from_dict"><code class="docutils literal notranslate"><span class="pre">GpuRestoration.from_dict()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuRestoration.reason"><code class="docutils literal notranslate"><span class="pre">GpuRestoration.reason</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuRestoration.status"><code class="docutils literal notranslate"><span class="pre">GpuRestoration.status</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuScenarioTelemetry"><code class="docutils literal notranslate"><span class="pre">GpuScenarioTelemetry</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuScenarioTelemetry.__init__"><code class="docutils literal notranslate"><span class="pre">GpuScenarioTelemetry.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuScenarioTelemetry.fault_type"><code class="docutils literal notranslate"><span class="pre">GpuScenarioTelemetry.fault_type</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuScenarioTelemetry.from_dict"><code class="docutils literal notranslate"><span class="pre">GpuScenarioTelemetry.from_dict()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuScenarioTelemetry.observations"><code class="docutils literal notranslate"><span class="pre">GpuScenarioTelemetry.observations</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuScenarioTelemetry.workers"><code class="docutils literal notranslate"><span class="pre">GpuScenarioTelemetry.workers</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuWorkerTelemetry"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuWorkerTelemetry.__init__"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.__init__()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuWorkerTelemetry.device_execution_stats"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.device_execution_stats</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuWorkerTelemetry.device_restorations"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.device_restorations</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuWorkerTelemetry.from_dict"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.from_dict()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuWorkerTelemetry.node_name"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.node_name</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuWorkerTelemetry.observation_errors"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.observation_errors</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuWorkerTelemetry.phase"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.phase</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuWorkerTelemetry.pod_deleted"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.pod_deleted</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuWorkerTelemetry.restoration_safe"><code class="docutils literal notranslate"><span class="pre">GpuWorkerTelemetry.restoration_safe</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</section>
+<section id="module-krkn_lib.gpu">
+<span id="module-contents"></span><h2>Module contents<a class="headerlink" href="#module-krkn_lib.gpu" title="Link to this heading"></a></h2>
+<p>Read-only NVIDIA GPU discovery and on-demand measurements.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.gpu.AccessPod">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">AccessPod</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">namespace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str'</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pod_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str'</span></span></span></em>, <em class="sig-param"><span class="n"><span class="pre">container_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="s"><span class="pre">'str'</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.AccessPod" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.AccessPod.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">namespace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pod_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">container_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#krkn_lib.gpu.AccessPod.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.AccessPod.container_name">
+<span class="sig-name descname"><span class="pre">container_name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.AccessPod.container_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.AccessPod.namespace">
+<span class="sig-name descname"><span class="pre">namespace</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.AccessPod.namespace" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.AccessPod.pod_name">
+<span class="sig-name descname"><span class="pre">pod_name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.AccessPod.pod_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Availability">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">Availability</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">module</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">qualname</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">boundary</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.Availability" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code>, <code class="xref py py-class docutils literal notranslate"><span class="pre">Enum</span></code></p>
+<p>Whether a source supplied a meaningful value.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Availability.AVAILABLE">
+<span class="sig-name descname"><span class="pre">AVAILABLE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'available'</span></em><a class="headerlink" href="#krkn_lib.gpu.Availability.AVAILABLE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Availability.UNAVAILABLE">
+<span class="sig-name descname"><span class="pre">UNAVAILABLE</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'unavailable'</span></em><a class="headerlink" href="#krkn_lib.gpu.Availability.UNAVAILABLE" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Availability.UNKNOWN">
+<span class="sig-name descname"><span class="pre">UNKNOWN</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'unknown'</span></em><a class="headerlink" href="#krkn_lib.gpu.Availability.UNKNOWN" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Availability.UNSUPPORTED">
+<span class="sig-name descname"><span class="pre">UNSUPPORTED</span></span><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'unsupported'</span></em><a class="headerlink" href="#krkn_lib.gpu.Availability.UNSUPPORTED" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuInventory">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">GpuInventory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context:</span> <span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observed_at:</span> <span class="pre">'str'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nodes:</span> <span class="pre">'list[GpuNode]'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errors:</span> <span class="pre">'list[str]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.GpuInventory" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.JsonRecord" title="krkn_lib.gpu.models.JsonRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">JsonRecord</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuInventory.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">context:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None,</span> <span class="pre">observed_at:</span> <span class="pre">str,</span> <span class="pre">nodes:</span> <span class="pre">list[~krkn_lib.gpu.models.GpuNode],</span> <span class="pre">errors:</span> <span class="pre">list[str]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#krkn_lib.gpu.GpuInventory.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuInventory.context">
+<span class="sig-name descname"><span class="pre">context</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuInventory.context" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuInventory.errors">
+<span class="sig-name descname"><span class="pre">errors</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuInventory.errors" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuInventory.nodes">
+<span class="sig-name descname"><span class="pre">nodes</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuNode" title="krkn_lib.gpu.models.GpuNode"><span class="pre">GpuNode</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuInventory.nodes" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuInventory.observed_at">
+<span class="sig-name descname"><span class="pre">observed_at</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuInventory.observed_at" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">GpuNode</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name:</span> <span class="pre">'str'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uid:</span> <span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels:</span> <span class="pre">'dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">str]'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resources:</span> <span class="pre">'list[ResourceCount]'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">physical_gpus:</span> <span class="pre">'list[PhysicalGpu]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mig_partitions:</span> <span class="pre">'list[MigPartition]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sharing:</span> <span class="pre">'list[SharingConfig]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stack:</span> <span class="pre">'GpuStack'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topology:</span> <span class="pre">'list[TopologyLink]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topology_status:</span> <span class="pre">'Availability'</span> <span class="pre">=</span> <span class="pre">&lt;Availability.UNKNOWN:</span> <span class="pre">'unknown'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">topology_reason:</span> <span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">capabilities:</span> <span class="pre">'list[Capability]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status:</span> <span class="pre">'Availability'</span> <span class="pre">=</span> <span class="pre">&lt;Availability.UNKNOWN:</span> <span class="pre">'unknown'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reason:</span> <span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conflicts:</span> <span class="pre">'list[Conflict]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.GpuNode" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.JsonRecord" title="krkn_lib.gpu.models.JsonRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">JsonRecord</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">name:</span> <span class="pre">str,</span> <span class="pre">uid:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None,</span> <span class="pre">labels:</span> <span class="pre">dict[str,</span> <span class="pre">str],</span> <span class="pre">resources:</span> <span class="pre">list[~krkn_lib.gpu.models.ResourceCount],</span> <span class="pre">physical_gpus:</span> <span class="pre">list[~krkn_lib.gpu.models.PhysicalGpu]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;,</span> <span class="pre">mig_partitions:</span> <span class="pre">list[~krkn_lib.gpu.models.MigPartition]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;,</span> <span class="pre">sharing:</span> <span class="pre">list[~krkn_lib.gpu.models.SharingConfig]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;,</span> <span class="pre">stack:</span> <span class="pre">~krkn_lib.gpu.models.GpuStack</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;,</span> <span class="pre">topology:</span> <span class="pre">list[~krkn_lib.gpu.models.TopologyLink]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;,</span> <span class="pre">topology_status:</span> <span class="pre">~krkn_lib.gpu.models.Availability</span> <span class="pre">=</span> <span class="pre">Availability.UNKNOWN,</span> <span class="pre">topology_reason:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">capabilities:</span> <span class="pre">list[~krkn_lib.gpu.models.Capability]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;,</span> <span class="pre">status:</span> <span class="pre">~krkn_lib.gpu.models.Availability</span> <span class="pre">=</span> <span class="pre">Availability.UNKNOWN,</span> <span class="pre">reason:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None,</span> <span class="pre">conflicts:</span> <span class="pre">list[~krkn_lib.gpu.models.Conflict]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#krkn_lib.gpu.GpuNode.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.capabilities">
+<span class="sig-name descname"><span class="pre">capabilities</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Capability" title="krkn_lib.gpu.models.Capability"><span class="pre">Capability</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuNode.capabilities" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.conflicts">
+<span class="sig-name descname"><span class="pre">conflicts</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Conflict" title="krkn_lib.gpu.models.Conflict"><span class="pre">Conflict</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuNode.conflicts" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.labels">
+<span class="sig-name descname"><span class="pre">labels</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuNode.labels" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.mig_partitions">
+<span class="sig-name descname"><span class="pre">mig_partitions</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.MigPartition" title="krkn_lib.gpu.models.MigPartition"><span class="pre">MigPartition</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuNode.mig_partitions" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuNode.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.physical_gpus">
+<span class="sig-name descname"><span class="pre">physical_gpus</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.PhysicalGpu" title="krkn_lib.gpu.models.PhysicalGpu"><span class="pre">PhysicalGpu</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuNode.physical_gpus" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.reason">
+<span class="sig-name descname"><span class="pre">reason</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuNode.reason" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.resources">
+<span class="sig-name descname"><span class="pre">resources</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.ResourceCount" title="krkn_lib.gpu.models.ResourceCount"><span class="pre">ResourceCount</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuNode.resources" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.sharing">
+<span class="sig-name descname"><span class="pre">sharing</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.SharingConfig" title="krkn_lib.gpu.models.SharingConfig"><span class="pre">SharingConfig</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuNode.sharing" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.stack">
+<span class="sig-name descname"><span class="pre">stack</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuStack" title="krkn_lib.gpu.models.GpuStack"><span class="pre">GpuStack</span></a></em><a class="headerlink" href="#krkn_lib.gpu.GpuNode.stack" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.status">
+<span class="sig-name descname"><span class="pre">status</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Availability" title="krkn_lib.gpu.models.Availability"><span class="pre">Availability</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'unknown'</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuNode.status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.topology">
+<span class="sig-name descname"><span class="pre">topology</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.TopologyLink" title="krkn_lib.gpu.models.TopologyLink"><span class="pre">TopologyLink</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuNode.topology" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.topology_reason">
+<span class="sig-name descname"><span class="pre">topology_reason</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuNode.topology_reason" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.topology_status">
+<span class="sig-name descname"><span class="pre">topology_status</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Availability" title="krkn_lib.gpu.models.Availability"><span class="pre">Availability</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'unknown'</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuNode.topology_status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuNode.uid">
+<span class="sig-name descname"><span class="pre">uid</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuNode.uid" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuObservation">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">GpuObservation</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">snapshot</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuSnapshot" title="krkn_lib.gpu.models.GpuSnapshot"><span class="pre">GpuSnapshot</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.GpuObservation" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.JsonRecord" title="krkn_lib.gpu.models.JsonRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">JsonRecord</span></code></a></p>
+<p>A GPU metrics snapshot captured for a node and scenario phase.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuObservation.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">snapshot</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuSnapshot" title="krkn_lib.gpu.models.GpuSnapshot"><span class="pre">GpuSnapshot</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#krkn_lib.gpu.GpuObservation.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuObservation.from_dict">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuObservation" title="krkn_lib.gpu.telemetry.GpuObservation"><span class="pre">GpuObservation</span></a></span></span><a class="headerlink" href="#krkn_lib.gpu.GpuObservation.from_dict" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuObservation.node_name">
+<span class="sig-name descname"><span class="pre">node_name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuObservation.node_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuObservation.phase">
+<span class="sig-name descname"><span class="pre">phase</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuObservation.phase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuObservation.snapshot">
+<span class="sig-name descname"><span class="pre">snapshot</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuSnapshot" title="krkn_lib.gpu.models.GpuSnapshot"><span class="pre">GpuSnapshot</span></a></em><a class="headerlink" href="#krkn_lib.gpu.GpuObservation.snapshot" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuPodCandidate">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">GpuPodCandidate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">namespace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">requests_gpu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.GpuPodCandidate" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Metadata for a pod matched by the caller’s selector.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuPodCandidate.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">namespace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">requests_gpu</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#krkn_lib.gpu.GpuPodCandidate.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuPodCandidate.name">
+<span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuPodCandidate.name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuPodCandidate.namespace">
+<span class="sig-name descname"><span class="pre">namespace</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuPodCandidate.namespace" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuPodCandidate.node_name">
+<span class="sig-name descname"><span class="pre">node_name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuPodCandidate.node_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuPodCandidate.phase">
+<span class="sig-name descname"><span class="pre">phase</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuPodCandidate.phase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuPodCandidate.requests_gpu">
+<span class="sig-name descname"><span class="pre">requests_gpu</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuPodCandidate.requests_gpu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuPodCandidate.uid">
+<span class="sig-name descname"><span class="pre">uid</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuPodCandidate.uid" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuRestoration">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">GpuRestoration</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.GpuRestoration" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.JsonRecord" title="krkn_lib.gpu.models.JsonRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">JsonRecord</span></code></a></p>
+<p>Device policy restoration evidence, distinct from observed metrics.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuRestoration.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">status</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reason</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#krkn_lib.gpu.GpuRestoration.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuRestoration.from_dict">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuRestoration" title="krkn_lib.gpu.telemetry.GpuRestoration"><span class="pre">GpuRestoration</span></a></span></span><a class="headerlink" href="#krkn_lib.gpu.GpuRestoration.from_dict" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuRestoration.reason">
+<span class="sig-name descname"><span class="pre">reason</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuRestoration.reason" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuRestoration.status">
+<span class="sig-name descname"><span class="pre">status</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuRestoration.status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuScenarioTelemetry">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">GpuScenarioTelemetry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fault_type:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workers:</span> <span class="pre">list[~krkn_lib.gpu.telemetry.GpuWorkerTelemetry]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observations:</span> <span class="pre">list[~krkn_lib.gpu.telemetry.GpuObservation]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.GpuScenarioTelemetry" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.JsonRecord" title="krkn_lib.gpu.models.JsonRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">JsonRecord</span></code></a></p>
+<p>GPU-specific telemetry associated with one scenario run.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuScenarioTelemetry.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fault_type:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workers:</span> <span class="pre">list[~krkn_lib.gpu.telemetry.GpuWorkerTelemetry]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observations:</span> <span class="pre">list[~krkn_lib.gpu.telemetry.GpuObservation]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#krkn_lib.gpu.GpuScenarioTelemetry.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuScenarioTelemetry.fault_type">
+<span class="sig-name descname"><span class="pre">fault_type</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuScenarioTelemetry.fault_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuScenarioTelemetry.from_dict">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuScenarioTelemetry" title="krkn_lib.gpu.telemetry.GpuScenarioTelemetry"><span class="pre">GpuScenarioTelemetry</span></a></span></span><a class="headerlink" href="#krkn_lib.gpu.GpuScenarioTelemetry.from_dict" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuScenarioTelemetry.observations">
+<span class="sig-name descname"><span class="pre">observations</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuObservation" title="krkn_lib.gpu.telemetry.GpuObservation"><span class="pre">GpuObservation</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuScenarioTelemetry.observations" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuScenarioTelemetry.workers">
+<span class="sig-name descname"><span class="pre">workers</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuWorkerTelemetry" title="krkn_lib.gpu.telemetry.GpuWorkerTelemetry"><span class="pre">GpuWorkerTelemetry</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuScenarioTelemetry.workers" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuSnapshot">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">GpuSnapshot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context:</span> <span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observed_at:</span> <span class="pre">'str'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">measurements:</span> <span class="pre">'list[Measurement]'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errors:</span> <span class="pre">'list[str]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.GpuSnapshot" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.JsonRecord" title="krkn_lib.gpu.models.JsonRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">JsonRecord</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuSnapshot.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="pre">context:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None,</span> <span class="pre">observed_at:</span> <span class="pre">str,</span> <span class="pre">measurements:</span> <span class="pre">list[~krkn_lib.gpu.models.Measurement],</span> <span class="pre">errors:</span> <span class="pre">list[str]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#krkn_lib.gpu.GpuSnapshot.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuSnapshot.context">
+<span class="sig-name descname"><span class="pre">context</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuSnapshot.context" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuSnapshot.errors">
+<span class="sig-name descname"><span class="pre">errors</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuSnapshot.errors" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuSnapshot.from_dict">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuSnapshot" title="krkn_lib.gpu.models.GpuSnapshot"><span class="pre">GpuSnapshot</span></a></span></span><a class="headerlink" href="#krkn_lib.gpu.GpuSnapshot.from_dict" title="Link to this definition"></a></dt>
+<dd><p>Rebuild a typed snapshot, including enum and alternative evidence.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuSnapshot.measurements">
+<span class="sig-name descname"><span class="pre">measurements</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Measurement" title="krkn_lib.gpu.models.Measurement"><span class="pre">Measurement</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuSnapshot.measurements" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuSnapshot.observed_at">
+<span class="sig-name descname"><span class="pre">observed_at</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuSnapshot.observed_at" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuWorkerTelemetry">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">GpuWorkerTelemetry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_name:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pod_deleted:</span> <span class="pre">bool</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_execution_stats:</span> <span class="pre">dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">int</span> <span class="pre">|</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">bool]]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observation_errors:</span> <span class="pre">dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">list[str]]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">restoration_safe:</span> <span class="pre">bool</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_restorations:</span> <span class="pre">dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">~krkn_lib.gpu.telemetry.GpuRestoration]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.GpuWorkerTelemetry" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.JsonRecord" title="krkn_lib.gpu.models.JsonRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">JsonRecord</span></code></a></p>
+<p>GPU injector outcome for a worker node.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuWorkerTelemetry.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_name:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">phase:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pod_deleted:</span> <span class="pre">bool</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_execution_stats:</span> <span class="pre">dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">int</span> <span class="pre">|</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">bool]]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observation_errors:</span> <span class="pre">dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">list[str]]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">restoration_safe:</span> <span class="pre">bool</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_restorations:</span> <span class="pre">dict[str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">~krkn_lib.gpu.telemetry.GpuRestoration]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#krkn_lib.gpu.GpuWorkerTelemetry.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuWorkerTelemetry.device_execution_stats">
+<span class="sig-name descname"><span class="pre">device_execution_stats</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuWorkerTelemetry.device_execution_stats" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuWorkerTelemetry.device_restorations">
+<span class="sig-name descname"><span class="pre">device_restorations</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuRestoration" title="krkn_lib.gpu.telemetry.GpuRestoration"><span class="pre">GpuRestoration</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuWorkerTelemetry.device_restorations" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuWorkerTelemetry.from_dict">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_dict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Any</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="krkn_lib.gpu.telemetry.html#krkn_lib.gpu.telemetry.GpuWorkerTelemetry" title="krkn_lib.gpu.telemetry.GpuWorkerTelemetry"><span class="pre">GpuWorkerTelemetry</span></a></span></span><a class="headerlink" href="#krkn_lib.gpu.GpuWorkerTelemetry.from_dict" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuWorkerTelemetry.node_name">
+<span class="sig-name descname"><span class="pre">node_name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuWorkerTelemetry.node_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuWorkerTelemetry.observation_errors">
+<span class="sig-name descname"><span class="pre">observation_errors</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">dict</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.GpuWorkerTelemetry.observation_errors" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuWorkerTelemetry.phase">
+<span class="sig-name descname"><span class="pre">phase</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuWorkerTelemetry.phase" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuWorkerTelemetry.pod_deleted">
+<span class="sig-name descname"><span class="pre">pod_deleted</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuWorkerTelemetry.pod_deleted" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.GpuWorkerTelemetry.restoration_safe">
+<span class="sig-name descname"><span class="pre">restoration_safe</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.GpuWorkerTelemetry.restoration_safe" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.gpu.LocalNvmlSource">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">LocalNvmlSource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">module</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.LocalNvmlSource" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Query only NVML getters; never invoke GPU configuration functions.</p>
+<p><code class="docutils literal notranslate"><span class="pre">nvidia-ml-py</span></code> is optional. An explicitly selected local node must be
+supplied to <a class="reference internal" href="#krkn_lib.gpu.NvidiaGpuInspector" title="krkn_lib.gpu.NvidiaGpuInspector"><code class="xref py py-class docutils literal notranslate"><span class="pre">NvidiaGpuInspector</span></code></a> before this reader is used.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.LocalNvmlSource.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">module</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.LocalNvmlSource.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.LocalNvmlSource.collect">
+<span class="sig-name descname"><span class="pre">collect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="krkn_lib.gpu.parsers.html#krkn_lib.gpu.parsers.NvidiaQuery" title="krkn_lib.gpu.parsers.NvidiaQuery"><span class="pre">NvidiaQuery</span></a></span></span><a class="headerlink" href="#krkn_lib.gpu.LocalNvmlSource.collect" title="Link to this definition"></a></dt>
+<dd><p>Read one fresh local inventory and selected measurement fields.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="krkn_lib.gpu.LocalNvmlSource.module">
+<em class="property"><span class="pre">property</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">module</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">Any</span></em><a class="headerlink" href="#krkn_lib.gpu.LocalNvmlSource.module" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Measurement">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">Measurement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device_uuid:</span> <span class="pre">'str'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope:</span> <span class="pre">'str'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field:</span> <span class="pre">'str'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value:</span> <span class="pre">'int</span> <span class="pre">|</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">bool</span> <span class="pre">|</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit:</span> <span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_type:</span> <span class="pre">'str'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source:</span> <span class="pre">'str'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observed_at:</span> <span class="pre">'str'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status:</span> <span class="pre">'Availability'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reason:</span> <span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alternatives:</span> <span class="pre">'list[Evidence]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.Measurement" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.JsonRecord" title="krkn_lib.gpu.models.JsonRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">JsonRecord</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Measurement.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">device_uuid:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scope:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">field:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value:</span> <span class="pre">int</span> <span class="pre">|</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">bool</span> <span class="pre">|</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">unit:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value_type:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observed_at:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status:</span> <span class="pre">~krkn_lib.gpu.models.Availability</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reason:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">alternatives:</span> <span class="pre">list[~krkn_lib.gpu.models.Evidence]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#krkn_lib.gpu.Measurement.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Measurement.alternatives">
+<span class="sig-name descname"><span class="pre">alternatives</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Evidence" title="krkn_lib.gpu.models.Evidence"><span class="pre">Evidence</span></a><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.Measurement.alternatives" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Measurement.device_uuid">
+<span class="sig-name descname"><span class="pre">device_uuid</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.Measurement.device_uuid" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Measurement.field">
+<span class="sig-name descname"><span class="pre">field</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.Measurement.field" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Measurement.observed_at">
+<span class="sig-name descname"><span class="pre">observed_at</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.Measurement.observed_at" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Measurement.reason">
+<span class="sig-name descname"><span class="pre">reason</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.Measurement.reason" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Measurement.scope">
+<span class="sig-name descname"><span class="pre">scope</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.Measurement.scope" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Measurement.source">
+<span class="sig-name descname"><span class="pre">source</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.Measurement.source" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Measurement.status">
+<span class="sig-name descname"><span class="pre">status</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Availability" title="krkn_lib.gpu.models.Availability"><span class="pre">Availability</span></a></em><a class="headerlink" href="#krkn_lib.gpu.Measurement.status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Measurement.unit">
+<span class="sig-name descname"><span class="pre">unit</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.Measurement.unit" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Measurement.value">
+<span class="sig-name descname"><span class="pre">value</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">int</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">float</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">bool</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.Measurement.value" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.Measurement.value_type">
+<span class="sig-name descname"><span class="pre">value_type</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.Measurement.value_type" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.gpu.NvidiaGpuInspector">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">NvidiaGpuInspector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">core_api</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">CoreV1Api</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">operator_namespace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">access_pods</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.AccessPod" title="krkn_lib.gpu.reader.AccessPod"><span class="pre">AccessPod</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reader</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.GpuQueryReader" title="krkn_lib.gpu.reader.GpuQueryReader"><span class="pre">GpuQueryReader</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_node_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nvml_source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="krkn_lib.gpu.nvml.html#krkn_lib.gpu.nvml.LocalNvmlSource" title="krkn_lib.gpu.nvml.LocalNvmlSource"><span class="pre">LocalNvmlSource</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.NvidiaGpuInspector" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Collect current GPU state without creating pods or changing devices.</p>
+<p><code class="docutils literal notranslate"><span class="pre">from_kubeconfig</span></code> isolates authentication for each cluster and does not
+persist refreshed credentials to the kubeconfig file. Callers with an
+existing KrknKubernetes instance can pass its <code class="docutils literal notranslate"><span class="pre">cli</span></code> property here.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.NvidiaGpuInspector.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">core_api</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">CoreV1Api</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">operator_namespace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">access_pods</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.AccessPod" title="krkn_lib.gpu.reader.AccessPod"><span class="pre">AccessPod</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reader</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.GpuQueryReader" title="krkn_lib.gpu.reader.GpuQueryReader"><span class="pre">GpuQueryReader</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_node_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nvml_source</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="krkn_lib.gpu.nvml.html#krkn_lib.gpu.nvml.LocalNvmlSource" title="krkn_lib.gpu.nvml.LocalNvmlSource"><span class="pre">LocalNvmlSource</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.NvidiaGpuInspector.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.NvidiaGpuInspector.discover_inventory">
+<span class="sig-name descname"><span class="pre">discover_inventory</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">node_names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">known_inventory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuInventory" title="krkn_lib.gpu.models.GpuInventory"><span class="pre">GpuInventory</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout_seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuInventory" title="krkn_lib.gpu.models.GpuInventory"><span class="pre">GpuInventory</span></a></span></span><a class="headerlink" href="#krkn_lib.gpu.NvidiaGpuInspector.discover_inventory" title="Link to this definition"></a></dt>
+<dd><p>Discover GPU nodes, including selected/known inaccessible nodes.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.NvidiaGpuInspector.from_kubeconfig">
+<em class="property"><span class="pre">classmethod</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">from_kubeconfig</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">kubeconfig_path</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">operator_namespace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">access_pods</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Mapping</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference internal" href="krkn_lib.gpu.reader.html#krkn_lib.gpu.reader.AccessPod" title="krkn_lib.gpu.reader.AccessPod"><span class="pre">AccessPod</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">local_node_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="krkn_lib.gpu.inspector.html#krkn_lib.gpu.inspector.NvidiaGpuInspector" title="krkn_lib.gpu.inspector.NvidiaGpuInspector"><span class="pre">NvidiaGpuInspector</span></a></span></span><a class="headerlink" href="#krkn_lib.gpu.NvidiaGpuInspector.from_kubeconfig" title="Link to this definition"></a></dt>
+<dd><p>Use an explicit kubeconfig path and optionally select a context.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.NvidiaGpuInspector.resolve_container">
+<span class="sig-name descname"><span class="pre">resolve_container</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">namespace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pod_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">container_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout_seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping" title="krkn_lib.gpu.models.WorkloadMapping"><span class="pre">WorkloadMapping</span></a></span></span><a class="headerlink" href="#krkn_lib.gpu.NvidiaGpuInspector.resolve_container" title="Link to this definition"></a></dt>
+<dd><p>Return GPU/MIG devices actually visible inside one container.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.NvidiaGpuInspector.snapshot">
+<span class="sig-name descname"><span class="pre">snapshot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">inventory</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuInventory" title="krkn_lib.gpu.models.GpuInventory"><span class="pre">GpuInventory</span></a></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_names</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_uuids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">workload</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.WorkloadMapping" title="krkn_lib.gpu.models.WorkloadMapping"><span class="pre">WorkloadMapping</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout_seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">30</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuSnapshot" title="krkn_lib.gpu.models.GpuSnapshot"><span class="pre">GpuSnapshot</span></a></span></span><a class="headerlink" href="#krkn_lib.gpu.NvidiaGpuInspector.snapshot" title="Link to this definition"></a></dt>
+<dd><p>Fetch fresh fields for explicitly selected nodes, devices or pod.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.gpu.WorkloadMapping">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">WorkloadMapping</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">namespace:</span> <span class="pre">'str'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pod_name:</span> <span class="pre">'str'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">container_name:</span> <span class="pre">'str'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_name:</span> <span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context:</span> <span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visible_device_uuids:</span> <span class="pre">'list[str]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent_gpu_uuids:</span> <span class="pre">'list[str]'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapping_source:</span> <span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status:</span> <span class="pre">'Availability'</span> <span class="pre">=</span> <span class="pre">&lt;Availability.UNKNOWN:</span> <span class="pre">'unknown'&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reason:</span> <span class="pre">'str</span> <span class="pre">|</span> <span class="pre">None'</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observed_at:</span> <span class="pre">'str'</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.gpu.WorkloadMapping" title="Link to this definition"></a></dt>
+<dd><p>Bases: <a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.JsonRecord" title="krkn_lib.gpu.models.JsonRecord"><code class="xref py py-class docutils literal notranslate"><span class="pre">JsonRecord</span></code></a></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.gpu.WorkloadMapping.__init__">
+<span class="sig-name descname"><span class="pre">__init__</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">namespace:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pod_name:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">container_name:</span> <span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">node_name:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">context:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">visible_device_uuids:</span> <span class="pre">list[str]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">parent_gpu_uuids:</span> <span class="pre">list[str]</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mapping_source:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">status:</span> <span class="pre">~krkn_lib.gpu.models.Availability</span> <span class="pre">=</span> <span class="pre">Availability.UNKNOWN</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">reason:</span> <span class="pre">str</span> <span class="pre">|</span> <span class="pre">None</span> <span class="pre">=</span> <span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">observed_at:</span> <span class="pre">str</span> <span class="pre">=</span> <span class="pre">&lt;factory&gt;</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#krkn_lib.gpu.WorkloadMapping.__init__" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.WorkloadMapping.container_name">
+<span class="sig-name descname"><span class="pre">container_name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.WorkloadMapping.container_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.WorkloadMapping.context">
+<span class="sig-name descname"><span class="pre">context</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.WorkloadMapping.context" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.WorkloadMapping.mapping_source">
+<span class="sig-name descname"><span class="pre">mapping_source</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.WorkloadMapping.mapping_source" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.WorkloadMapping.namespace">
+<span class="sig-name descname"><span class="pre">namespace</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.WorkloadMapping.namespace" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.WorkloadMapping.node_name">
+<span class="sig-name descname"><span class="pre">node_name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.WorkloadMapping.node_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.WorkloadMapping.observed_at">
+<span class="sig-name descname"><span class="pre">observed_at</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.WorkloadMapping.observed_at" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.WorkloadMapping.parent_gpu_uuids">
+<span class="sig-name descname"><span class="pre">parent_gpu_uuids</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.WorkloadMapping.parent_gpu_uuids" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.WorkloadMapping.pod_name">
+<span class="sig-name descname"><span class="pre">pod_name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span></em><a class="headerlink" href="#krkn_lib.gpu.WorkloadMapping.pod_name" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.WorkloadMapping.reason">
+<span class="sig-name descname"><span class="pre">reason</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#krkn_lib.gpu.WorkloadMapping.reason" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.WorkloadMapping.status">
+<span class="sig-name descname"><span class="pre">status</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.Availability" title="krkn_lib.gpu.models.Availability"><span class="pre">Availability</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'unknown'</span></em><a class="headerlink" href="#krkn_lib.gpu.WorkloadMapping.status" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="krkn_lib.gpu.WorkloadMapping.visible_device_uuids">
+<span class="sig-name descname"><span class="pre">visible_device_uuids</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></em><a class="headerlink" href="#krkn_lib.gpu.WorkloadMapping.visible_device_uuids" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="krkn_lib.gpu.is_gpu_resource">
+<span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">is_gpu_resource</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#krkn_lib.gpu.is_gpu_resource" title="Link to this definition"></a></dt>
+<dd><p>Match NVIDIA GPU resources and an optional exact custom name.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="krkn_lib.gpu.list_gpu_nodes">
+<span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">list_gpu_nodes</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">core_api</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_selector</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ready_only</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout_seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#krkn_lib.gpu.list_gpu_nodes" title="Link to this definition"></a></dt>
+<dd><p>List nodes advertising a positive allocatable GPU resource.</p>
+<p>Set <code class="docutils literal notranslate"><span class="pre">ready_only</span></code> to require the Kubernetes <code class="docutils literal notranslate"><span class="pre">Ready=True</span></code> condition.
+<code class="docutils literal notranslate"><span class="pre">resource_name</span></code> adds an exact match to the built-in NVIDIA GPU names.
+Capacity is used only when the allocatable map does not contain that
+resource key. Kubernetes API failures are propagated without returning a
+partial list.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="krkn_lib.gpu.list_gpu_pod_candidates">
+<span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">list_gpu_pod_candidates</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">core_api</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Any</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">namespace</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">label_selector</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">resource_name</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout_seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">10</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">list</span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="krkn_lib.gpu.metadata.html#krkn_lib.gpu.metadata.GpuPodCandidate" title="krkn_lib.gpu.metadata.GpuPodCandidate"><span class="pre">GpuPodCandidate</span></a><span class="p"><span class="pre">]</span></span></span></span><a class="headerlink" href="#krkn_lib.gpu.list_gpu_pod_candidates" title="Link to this definition"></a></dt>
+<dd><p>List matching pods and flag GPU requests in regular and init containers.</p>
+<p>This describes resource declarations, not current GPU assignments.
+No pods are filtered out by phase or GPU request.
+<code class="docutils literal notranslate"><span class="pre">resource_name</span></code> adds an exact match to the built-in NVIDIA GPU names.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="krkn_lib.gpu.snapshot_local_gpus">
+<span class="sig-prename descclassname"><span class="pre">krkn_lib.gpu.</span></span><span class="sig-name descname"><span class="pre">snapshot_local_gpus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">fields</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">device_uuids</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Sequence</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">timeout_seconds</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">float</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">5</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">executable</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">'nvidia-smi'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">run</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">Callable</span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">CompletedProcess</span><span class="p"><span class="pre">[</span></span><span class="pre">str</span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span><span class="w"> </span><span class="o"><span class="pre">=</span></span><span class="w"> </span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="krkn_lib.gpu.models.html#krkn_lib.gpu.models.GpuSnapshot" title="krkn_lib.gpu.models.GpuSnapshot"><span class="pre">GpuSnapshot</span></a></span></span><a class="headerlink" href="#krkn_lib.gpu.snapshot_local_gpus" title="Link to this definition"></a></dt>
+<dd><p>Sample devices visible to the local NVIDIA driver via read-only CLI.</p>
+<p>Call this on the host (or in a container with NVIDIA device access).
+The result does not imply any Kubernetes node or workload identity.
+Pass an executable path if the NVIDIA driver is mounted outside PATH.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="krkn_lib.elastic.krkn_elastic.html" class="btn btn-neutral float-left" title="krkn_lib.elastic.krkn_elastic module" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="krkn_lib.gpu.inspector.html" class="btn btn-neutral float-right" title="krkn_lib.gpu.inspector module" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright Red Hat Chaos Team.</p>
+  </div>
+
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

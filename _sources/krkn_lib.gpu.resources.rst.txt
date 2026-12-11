@@ -1,0 +1,7 @@
+krkn\_lib.gpu.resources module
+==============================
+
+.. automodule:: krkn_lib.gpu.resources
+   :members:
+   :undoc-members:
+   :show-inheritance:

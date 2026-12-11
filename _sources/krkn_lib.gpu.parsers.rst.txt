@@ -1,0 +1,7 @@
+krkn\_lib.gpu.parsers module
+============================
+
+.. automodule:: krkn_lib.gpu.parsers
+   :members:
+   :undoc-members:
+   :show-inheritance:

@@ -1,0 +1,7 @@
+krkn\_lib.gpu.models module
+===========================
+
+.. automodule:: krkn_lib.gpu.models
+   :members:
+   :undoc-members:
+   :show-inheritance:

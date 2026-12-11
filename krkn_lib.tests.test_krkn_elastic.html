@@ -14,7 +14,7 @@
   
         <script src="_static/jquery.js?v=5d32c60e"></script>
         <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-        <script src="_static/documentation_options.js?v=4c58cffe"></script>
+        <script src="_static/documentation_options.js?v=65841b19"></script>
         <script src="_static/doctools.js?v=9a2dae69"></script>
         <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/js/theme.js"></script>
@@ -36,7 +36,7 @@
               <img src="_static/redhat-chaos.png" class="logo" alt="Logo"/>
           </a>
               <div class="version">
-                v7.0.5
+                v7.1.0
               </div>
 <div role="search">
   <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
@@ -51,6 +51,7 @@
 <li class="toctree-l2 current"><a class="reference internal" href="krkn_lib.html#subpackages">Subpackages</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="krkn_lib.aws_tests.html">krkn_lib.aws_tests package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="krkn_lib.elastic.html">krkn_lib.elastic package</a></li>
+<li class="toctree-l3"><a class="reference internal" href="krkn_lib.gpu.html">krkn_lib.gpu package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="krkn_lib.k8s.html">krkn_lib.k8s package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="krkn_lib.models.html">krkn_lib.models package</a></li>
 <li class="toctree-l3"><a class="reference internal" href="krkn_lib.ocp.html">krkn_lib.ocp package</a></li>
@@ -68,6 +69,7 @@
 <li class="toctree-l2"><a class="reference internal" href="krkn_lib.html#module-krkn_lib">Module contents</a></li>
 </ul>
 </li>
+<li class="toctree-l1"><a class="reference internal" href="gpu-discovery.html">NVIDIA GPU discovery</a></li>
 </ul>
 
         </div>
@@ -133,12 +135,6 @@
 <dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElastic.test_push_search_telemetry">
 <span class="sig-name descname"><span class="pre">test_push_search_telemetry</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElastic.test_push_search_telemetry" title="Link to this definition"></a></dt>
 <dd></dd></dl>
-
-<dl class="py method">
-<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElastic.test_push_telemetry_exception_logs_error_not_info">
-<span class="sig-name descname"><span class="pre">test_push_telemetry_exception_logs_error_not_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_es_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_requests_get</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElastic.test_push_telemetry_exception_logs_error_not_info" title="Link to this definition"></a></dt>
-<dd><p>push_telemetry exception is logged at error level, not info.</p>
-</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElastic.test_push_telemetry_no_es_client">
@@ -313,12 +309,6 @@ exception</p>
 </dd></dl>
 
 <dl class="py method">
-<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticOpenSearch.test_opensearch_push_telemetry">
-<span class="sig-name descname"><span class="pre">test_opensearch_push_telemetry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_opensearch_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_requests_get</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticOpenSearch.test_opensearch_push_telemetry" title="Link to this definition"></a></dt>
-<dd><p>Test push telemetry with OpenSearch backend</p>
-</dd></dl>
-
-<dl class="py method">
 <dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticOpenSearch.test_opensearch_search_not_existing">
 <span class="sig-name descname"><span class="pre">test_opensearch_search_not_existing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_opensearch_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_requests_get</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticOpenSearch.test_opensearch_search_not_existing" title="Link to this definition"></a></dt>
 <dd><p>Test searching for non-existing data in OpenSearch</p>
@@ -347,6 +337,98 @@ exception</p>
 <span class="sig-name descname"><span class="pre">test_opensearch_url_parsing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_opensearch_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_requests_get</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticOpenSearch.test_opensearch_url_parsing" title="Link to this definition"></a></dt>
 <dd><p>Test that OpenSearch URL is correctly parsed</p>
 </dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">krkn_lib.tests.test_krkn_elastic.</span></span><span class="sig-name descname"><span class="pre">TestKrknElasticTelemetry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">methodName</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'runTest'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry" title="Link to this definition"></a></dt>
+<dd><p>Bases: <code class="xref py py-class docutils literal notranslate"><span class="pre">TestCase</span></code></p>
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.setUp">
+<span class="sig-name descname"><span class="pre">setUp</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.setUp" title="Link to this definition"></a></dt>
+<dd><p>Hook method for setting up the test fixture before exercising it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_failed_gpu_repreparation_blocks_later_write">
+<span class="sig-name descname"><span class="pre">test_failed_gpu_repreparation_blocks_later_write</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_failed_gpu_repreparation_blocks_later_write" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_gpu_preparation_does_not_authorize_another_backend_client">
+<span class="sig-name descname"><span class="pre">test_gpu_preparation_does_not_authorize_another_backend_client</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_gpu_preparation_does_not_authorize_another_backend_client" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_gpu_preparation_fails_when_mapping_cannot_be_inspected">
+<span class="sig-name descname"><span class="pre">test_gpu_preparation_fails_when_mapping_cannot_be_inspected</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_gpu_preparation_fails_when_mapping_cannot_be_inspected" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_gpu_preparation_of_missing_index_allows_write">
+<span class="sig-name descname"><span class="pre">test_gpu_preparation_of_missing_index_allows_write</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_gpu_preparation_of_missing_index_allows_write" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_gpu_telemetry_requires_explicit_mapping_preparation">
+<span class="sig-name descname"><span class="pre">test_gpu_telemetry_requires_explicit_mapping_preparation</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_gpu_telemetry_requires_explicit_mapping_preparation" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_index_mapping_keeps_gpu_telemetry_in_source_only">
+<span class="sig-name descname"><span class="pre">test_index_mapping_keeps_gpu_telemetry_in_source_only</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_index_mapping_keeps_gpu_telemetry_in_source_only" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_opensearch_push_telemetry">
+<span class="sig-name descname"><span class="pre">test_opensearch_push_telemetry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_opensearch_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_requests_get</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_opensearch_push_telemetry" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_prepare_adds_scenarios_mapping_when_missing">
+<span class="sig-name descname"><span class="pre">test_prepare_adds_scenarios_mapping_when_missing</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_prepare_adds_scenarios_mapping_when_missing" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_prepare_checks_index_created_by_concurrent_runner">
+<span class="sig-name descname"><span class="pre">test_prepare_checks_index_created_by_concurrent_runner</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_prepare_checks_index_created_by_concurrent_runner" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_prepare_creates_new_index_with_canonical_mapping">
+<span class="sig-name descname"><span class="pre">test_prepare_creates_new_index_with_canonical_mapping</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_prepare_creates_new_index_with_canonical_mapping" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_prepare_does_not_ignore_a_denied_mapping_update">
+<span class="sig-name descname"><span class="pre">test_prepare_does_not_ignore_a_denied_mapping_update</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_prepare_does_not_ignore_a_denied_mapping_update" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_prepare_rejects_incompatible_mappings_only_for_gpu">
+<span class="sig-name descname"><span class="pre">test_prepare_rejects_incompatible_mappings_only_for_gpu</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_prepare_rejects_incompatible_mappings_only_for_gpu" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_prepare_returns_when_index_creation_is_forbidden">
+<span class="sig-name descname"><span class="pre">test_prepare_returns_when_index_creation_is_forbidden</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_prepare_returns_when_index_creation_is_forbidden" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_prepare_updates_only_the_write_index_of_an_alias">
+<span class="sig-name descname"><span class="pre">test_prepare_updates_only_the_write_index_of_an_alias</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_prepare_updates_only_the_write_index_of_an_alias" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_push_telemetry_exception_logs_error_not_info">
+<span class="sig-name descname"><span class="pre">test_push_telemetry_exception_logs_error_not_info</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mock_es_class</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mock_requests_get</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_push_telemetry_exception_logs_error_not_info" title="Link to this definition"></a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_unprepared_gpu_index_logs_actionable_guidance">
+<span class="sig-name descname"><span class="pre">test_unprepared_gpu_index_logs_actionable_guidance</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#krkn_lib.tests.test_krkn_elastic.TestKrknElasticTelemetry.test_unprepared_gpu_index_logs_actionable_guidance" title="Link to this definition"></a></dt>
+<dd></dd></dl>
 
 </dd></dl>
 

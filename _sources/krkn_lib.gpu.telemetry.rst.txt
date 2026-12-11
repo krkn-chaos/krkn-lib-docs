@@ -1,0 +1,7 @@
+krkn\_lib.gpu.telemetry module
+==============================
+
+.. automodule:: krkn_lib.gpu.telemetry
+   :members:
+   :undoc-members:
+   :show-inheritance:

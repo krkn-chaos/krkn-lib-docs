@@ -5,3 +5,4 @@ Krkn Foundation Library
    :maxdepth: 4
 
    krkn_lib
+   gpu-discovery
